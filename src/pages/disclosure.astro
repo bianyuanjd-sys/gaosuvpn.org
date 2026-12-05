@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/navigation/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="商业合作与推广披露声明 — GaoSuVPN"
+  description="说明 GaoSuVPN（gaosuvpn.org）的联盟推广链接规范、外链属性（nofollow sponsored）以及商业合作与客观评测的严格隔离机制。"
+>
+  <section class="section">
+    <div class="container" style="max-width: 880px;">
+      <Breadcrumb items={[{ label: '商业推广披露' }]} />
+      <h1>商业合作与推广披露声明</h1>
+      <div class="answer-first">
+        <div class="answer-first-label">透明披露</div>
+        <p style="margin: 0;">
+          部分外部链接可能属于商业推广（Affiliate）链接，网站可能因此获得推广收益。商业合作关系不等同于客观性能排名，具体评价应以公开资料、测试方法和实际证据为依据。
+        </p>
+      </div>
+      <div class="prose">
+        <h2>我们的商业推广规范</h2>
+        <ol>
+          <li>所有商业推广链接统一由站内推广模块管理，外部跳转链接一律携带 <code>target="_blank"</code> 与 <code>rel="nofollow sponsored noopener"</code> 属性。</li>
+          <li>未建立推广合作或未核验官方入口的品牌，推广状态保持为“待配置”，绝不生成伪造或误导性购买按钮。</li>
+          <li>排行榜名次、线路评测结论与局限性披露不受任何推广佣金影响。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

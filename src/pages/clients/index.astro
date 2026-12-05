@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="代理客户端百科 — Clash Verge Rev / Mihomo / Shadowrocket / sing-box"
+  description="覆盖 Windows、macOS、iOS、Android 与路由器的 11 款主流代理客户端档案、协议支持、订阅导入教程与常见故障排查。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '客户端' }]} />
+      <h1>代理客户端百科全书</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        购买机场订阅后，需配合本地客户端软件使用。下表收录 11 款主流开源及商业客户端的内核、平台与安装配置指南。
+      </p>
+      <div class="grid-3">
+        {
+          CLIENTS.map((c) => (
+            <article class="card">
+              <div style="display: flex; justify-content: space-between; gap: 0.5rem;">
+                <span class="badge badge-primary">{c.platforms.join(' / ')}</span>
+              </div>
+              <h2 style="font-size: 1.15rem; margin: 0.55rem 0 0.35rem;">
+                <a href={`/clients/${c.slug}/`}>{c.name}</a>
+              </h2>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 0.45rem;">
+                内核：{c.kernel} · 授权：{c.license}
+              </p>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 0.75rem;">
+                {c.summary}
+              </p>
+              <a href={`/clients/${c.slug}/`} class="btn btn-outline">查看安装与导入教程 →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

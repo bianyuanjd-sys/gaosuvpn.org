@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+const topics = getTopicsBySection('ai-network');
+const articles = (await getCollection('articles')).filter((a) => a.data.section === 'ai-network');
+---
+
+<BaseLayout
+  title="AI 网络应用专题 — ChatGPT / Claude / Gemini / Codex 连接排障"
+  description="针对 OpenAI ChatGPT、Anthropic Claude、Google Gemini 与 Codex/Claude Code CLI 编程工具的网络环境、地区限制与 Error 1020 解决方案。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'AI 网络' }]} />
+      <h1>AI 网络应用与连接排障专题</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        解决 AI 平台地区阻断（避开香港）、Cloudflare 1020 拦截、WebRTC 泄漏与终端 CLI 代理配置问题。
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        {
+          topics.map((t) => (
+            <a href={`/ai-network/${t.slug}/`} class="card">
+              <span class="badge badge-primary">AI 专题</span>
+              <h2 style="font-size: 1.1rem; margin: 0.45rem 0 0.35rem;">{t.title}</h2>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">{t.description}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>深度排障文档</h2>
+      <div class="grid-2" style="margin-top: 1rem;">
+        {
+          articles.map((a) => (
+            <ArticleCard
+              href={`/ai-network/${a.slug}/`}
+              title={a.data.title}
+              description={a.data.description}
+              category={a.data.category}
+              updatedAt={a.data.updatedAt}
+              readingTime={a.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

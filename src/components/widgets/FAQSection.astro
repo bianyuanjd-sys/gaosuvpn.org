@@ -1,0 +1,138 @@
+---
+import type { FAQItem } from '../../types/domain';
+
+interface Props {
+  faqs: Array<
+    Pick<FAQItem, 'question' | 'answer'> & {
+      related_url?: string;
+      relatedArticle?: string;
+      category?: string;
+    }
+  >;
+  title?: string;
+}
+
+const { faqs, title = '常见问题（FAQ）' } = Astro.props;
+---
+
+<section class="faq-section" aria-label={title}>
+  <h2 class="faq-heading">{title}</h2>
+  <div class="faq-list">
+    {
+      faqs.map((item, idx) => {
+        const linkHref = item.relatedArticle ?? item.related_url;
+        return (
+          <details class="faq-item" open={idx < 2}>
+            <summary>
+              <span class="faq-q-wrap">
+                {item.category && <span class="badge badge-primary">{item.category}</span>}
+                <span>{item.question}</span>
+              </span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+              {linkHref && (
+                <a href={linkHref} class="faq-link">
+                  查看专题详情 →
+                </a>
+              )}
+            </div>
+          </details>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .faq-heading {
+    position: relative;
+    padding-left: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+  }
+
+  .faq-heading::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 5px;
+    height: 1.1em;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.95rem 1.2rem;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    font-size: 0.96rem;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+
+  .faq-q-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform var(--transition);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: var(--accent-hover);
+  }
+
+  .faq-answer {
+    margin-top: 0.7rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .faq-answer p {
+    margin: 0 0 0.45rem;
+  }
+
+  .faq-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>

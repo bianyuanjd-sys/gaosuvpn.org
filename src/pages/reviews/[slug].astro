@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ReviewMethodology from '../../components/reviews/ReviewMethodology.astro';
+import DisclosureNotice from '../../components/widgets/DisclosureNotice.astro';
+import { REVIEWS } from '../../data/reviews';
+
+export function getStaticPaths() {
+  return REVIEWS.map((review) => ({
+    params: { slug: review.review_slug },
+    props: { review },
+  }));
+}
+
+const { review } = Astro.props;
+---
+
+<BaseLayout
+  title={review.title}
+  description={review.summary}
+  ogType="article"
+  modifiedTime={review.updated_at}
+>
+  <section class="section">
+    <div class="container" style="max-width: 980px;">
+      <Breadcrumb items={[{ label: '深度评测', href: '/reviews/' }, { label: review.brand_name }]} />
+      <span class="badge badge-primary">独立评测档案 · 更新于 {review.updated_at}</span>
+      <h1 style="margin: 0.6rem 0 0.85rem;">{review.title}</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">评测结论（Answer-First）</div>
+        <p style="margin: 0;">{review.overall_verdict}</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="margin-top: 0; font-size: 1.12rem;">评测环境与透明度声明</h2>
+        <ul style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+          <li><strong>测试日期：</strong>{review.test_date}</li>
+          <li><strong>评测环境：</strong>{review.test_environment}</li>
+          <li><strong>测试线路：</strong>{review.tested_routes.join('、')}</li>
+          <li><strong>评测方法：</strong>{review.test_method}</li>
+          <li><strong>适用人群：</strong>{review.target_audience.join('、')}</li>
+        </ul>
+      </div>
+
+      <h2>分维度评估与证据等级</h2>
+      <div class="table-wrap" style="margin-bottom: 1.75rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>评测维度</th>
+              <th>参考评分</th>
+              <th>证据等级</th>
+              <th>观察与说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              review.dimensions.map((d) => (
+                <tr>
+                  <td><strong>{d.dimension}</strong></td>
+                  <td class="mono">{d.score !== null ? `${d.score} / 10` : '待补充'}</td>
+                  <td><span class="badge badge-primary">{d.evidence_tier}</span></td>
+                  <td>{d.observation}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.75rem;">
+        <div class="card">
+          <h3 style="margin-top: 0;">观察到的核心事实</h3>
+          <ul>{review.observed_results.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--accent-amber);">数据局限性与注意事项</h3>
+          <ul>{review.limitations.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+
+      <ReviewMethodology />
+      <div style="margin-top: 1.25rem;">
+        <DisclosureNotice />
+      </div>
+      <div style="margin-top: 1.25rem;">
+        <a href={`/brands/${review.brand_id}/`} class="btn btn-primary">查看 {review.brand_name} 完整品牌档案 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleSidebar from '../../components/articles/ArticleSidebar.astro';
+import ArticleRelated from '../../components/articles/ArticleRelated.astro';
+import FAQSection from '../../components/widgets/FAQSection.astro';
+import { CLIENTS } from '../../data/clients';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const tocItems = [
+  { id: 'specs', label: '核心参数与协议支持', depth: 2 as const },
+  { id: 'highlights', label: '核心特性亮点', depth: 2 as const },
+  { id: 'install', label: '安装步骤', depth: 2 as const },
+  { id: 'import', label: '订阅导入与启用', depth: 2 as const },
+  { id: 'client-faq', label: '常见问题排查', depth: 2 as const },
+];
+
+const pageUrl = new URL(Astro.url.pathname, SITE_CONFIG.domain).toString();
+const schemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${client.name} 安装、订阅导入与故障排查教程`,
+    description: client.summary,
+    datePublished: client.last_verified,
+    dateModified: client.last_verified,
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: 'GaoSuVPN 网络评测实验室' },
+  },
+];
+if (client.common_issues.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: client.common_issues.map((q) => ({
+      '@type': 'Question',
+      name: q.question,
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
+    })),
+  });
+}
+---
+
+<BaseLayout title={`${client.name} 安装、订阅导入与故障排查教程`} description={client.summary} ogType="article" modifiedTime={client.last_verified} schemas={schemas}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '客户端', href: '/clients/' }, { label: client.name }]} />
+
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="prose">
+            <span class="badge badge-primary">{client.platforms.join(' · ')}</span>
+            <h1 style="margin: 0.45rem 0 0.85rem; font-size: clamp(1.6rem, 2.6vw, 2.05rem); line-height: 1.28;">
+              {client.name} 完整使用教程与档案
+            </h1>
+
+            <blockquote class="editorial-quote">
+              {client.summary}
+            </blockquote>
+
+            <h2 id="specs">核心参数与协议支持</h2>
+            <ul>
+              <li><strong>底层内核：</strong>{client.kernel}</li>
+              <li><strong>支持平台：</strong>{client.platforms.join('、')}</li>
+              <li><strong>授权模式：</strong>{client.license}</li>
+              <li><strong>支持协议：</strong>{client.protocols.join('、')}</li>
+              <li>
+                <strong>官方来源：</strong>
+                <a href={client.official_url} target="_blank" rel="noopener noreferrer">{client.official_url}</a>
+              </li>
+            </ul>
+
+            <h2 id="highlights">核心特性亮点</h2>
+            <ul>{client.highlights.map((h) => <li>{h}</li>)}</ul>
+
+            <h2 id="install">安装步骤</h2>
+            <ol>{client.install_steps.map((s) => <li>{s}</li>)}</ol>
+
+            <h2 id="import">订阅导入与启用</h2>
+            <ol>{client.subscription_steps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+
+          <div id="client-faq" style="margin-top: 2rem;">
+            <FAQSection faqs={client.common_issues} title={`${client.name} 常见问题排查`} />
+          </div>
+
+          <ArticleRelated currentSlug={client.slug} currentSection="tutorials" />
+        </div>
+
+        <ArticleSidebar tocItems={tocItems} tocTitle="教程目录" currentSlug={client.slug} currentSection="tutorials" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+<figure class="network-diagram" aria-label="直连、BGP 中转与 IEPL/IPLC 专线路由对比示意图">
+  <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+    <rect width="760" height="220" rx="14" fill="#0B1221" />
+    <!-- Row 1: IEPL / IPLC -->
+    <text x="24" y="42" fill="#06B6D4" font-size="12" font-weight="700">IEPL / IPLC 专线</text>
+    <rect x="160" y="22" width="110" height="32" rx="6" fill="#131E36" stroke="#06B6D4" />
+    <text x="215" y="42" text-anchor="middle" fill="#F1F5F9" font-size="12">国内加密入口</text>
+    <line x1="270" y1="38" x2="470" y2="38" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="6 4" class="pulse-line" />
+    <text x="370" y="30" text-anchor="middle" fill="#67E8F9" font-size="11">内网专线 · 不走公网出口</text>
+    <rect x="470" y="22" width="120" height="32" rx="6" fill="#131E36" stroke="#059669" />
+    <text x="530" y="42" text-anchor="middle" fill="#F1F5F9" font-size="12">境外落地节点</text>
+    <text x="615" y="42" fill="#34D399" font-size="11" font-weight="600">晚高峰低丢包</text>
+
+    <!-- Row 2: BGP 中转 -->
+    <text x="24" y="112" fill="#38BDF8" font-size="12" font-weight="700">BGP 多线中转</text>
+    <rect x="160" y="92" width="110" height="32" rx="6" fill="#131E36" stroke="#0284C7" />
+    <text x="215" y="112" text-anchor="middle" fill="#F1F5F9" font-size="12">三网优选入口</text>
+    <line x1="270" y1="108" x2="470" y2="108" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 5" />
+    <text x="370" y="100" text-anchor="middle" fill="#94A3B8" font-size="11">优化公网链路转发</text>
+    <rect x="470" y="92" width="120" height="32" rx="6" fill="#131E36" stroke="#0284C7" />
+    <text x="530" y="112" text-anchor="middle" fill="#F1F5F9" font-size="12">境外落地节点</text>
+    <text x="615" y="112" fill="#38BDF8" font-size="11" font-weight="600">性价比均衡</text>
+
+    <!-- Row 3: 普通直连 -->
+    <text x="24" y="182" fill="#94A3B8" font-size="12" font-weight="700">普通公网直连</text>
+    <rect x="160" y="162" width="110" height="32" rx="6" fill="#131E36" stroke="#475569" />
+    <text x="215" y="182" text-anchor="middle" fill="#CBD5E1" font-size="12">本地宽带出口</text>
+    <line x1="270" y1="178" x2="470" y2="178" stroke="#F43F5E" stroke-width="2" stroke-dasharray="3 5" />
+    <text x="370" y="170" text-anchor="middle" fill="#FDA4AF" font-size="11">163 骨干网拥堵 / 易丢包</text>
+    <rect x="470" y="162" width="120" height="32" rx="6" fill="#131E36" stroke="#475569" />
+    <text x="530" y="182" text-anchor="middle" fill="#CBD5E1" font-size="12">海外服务器</text>
+    <text x="615" y="182" fill="#FB7185" font-size="11" font-weight="600">晚高峰波动大</text>
+  </svg>
+  <figcaption>图：GaoSuVPN 网络实验室跨境传输路径架构对比</figcaption>
+</figure>
+
+<style>
+  .network-diagram {
+    margin: 1.25rem 0;
+  }
+  .network-diagram figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .pulse-line {
+    animation: dashFlow 1.8s linear infinite;
+  }
+  @keyframes dashFlow {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-line {
+      animation: none;
+    }
+  }
+</style>

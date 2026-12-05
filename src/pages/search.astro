@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/navigation/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站搜索 — GaoSuVPN"
+  description="使用 Pagefind 静态搜索引擎检索 GaoSuVPN 站内品牌档案、评测报告、套餐价格、线路技术、客户端教程与网络排障内容。"
+>
+  <section class="section">
+    <div class="container" style="max-width: 880px;">
+      <Breadcrumb items={[{ label: '站内搜索' }]} />
+      <h1>全站内容搜索</h1>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+        支持检索品牌名称、IEPL/IPLC、Clash Verge Rev、Shadowrocket、ChatGPT、Error 1020 等关键词（构建后由 Pagefind 提供全站静态索引）。
+      </p>
+
+      <div id="search" class="card"></div>
+
+      <div style="margin-top: 2rem;">
+        <h2 style="font-size: 1.15rem;">常用快捷直达</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;">
+          <a href="/vpn-recommend/" class="btn btn-outline">VPN 推荐</a>
+          <a href="/ranking/" class="btn btn-outline">2026 机场排行</a>
+          <a href="/pricing/" class="btn btn-outline">套餐价格对比</a>
+          <a href="/clients/clash-verge-rev/" class="btn btn-outline">Clash Verge Rev</a>
+          <a href="/ai-network/chatgpt/" class="btn btn-outline">ChatGPT 连接异常</a>
+          <a href="/network/iepl/" class="btn btn-outline">IEPL 专线</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({ element: '#search', showSubResults: true });
+      } else {
+        const el = document.getElementById('search');
+        if (el) {
+          el.innerHTML =
+            '<p style="margin:0;color:var(--text-secondary);">Pagefind 静态索引将在生产构建（<code>npm run build</code>）后自动启用。</p>';
+        }
+      }
+    });
+  </script>
+</BaseLayout>

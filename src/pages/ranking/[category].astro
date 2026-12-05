@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import RankingList from '../../components/brands/RankingList.astro';
+import { BRANDS } from '../../data/brands';
+
+export function getStaticPaths() {
+  const categories = [
+    {
+      slug: 'high-speed',
+      title: '2026 高速机场排行榜',
+      desc: '聚焦 IEPL/IPLC 物理专线与高带宽冗余架构。',
+    },
+    {
+      slug: 'stability',
+      title: '稳定性体验排行榜',
+      desc: '建议优先月付实测本地晚高峰稳定性。',
+    },
+    {
+      slug: 'value',
+      title: '性价比与便宜机场排行',
+      desc: '聚焦 ¥15–¥25 月付区间与流量单价对比。',
+    },
+    {
+      slug: 'iepl-iplc',
+      title: 'IEPL / IPLC 专线机场排行',
+      desc: '汇总采用 IEPL/IPLC 内网专线架构的品牌档案。',
+    },
+    {
+      slug: 'monthly',
+      title: '月付机场推荐排行',
+      desc: '全站建议优先按月付方式试用，降低沉没风险。',
+    },
+  ];
+  return categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      title: cat.title,
+      desc: cat.desc,
+      filteredBrands: BRANDS,
+    },
+  }));
+}
+
+const { title, desc, filteredBrands } = Astro.props;
+---
+
+<BaseLayout title={title} description={desc}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场排行', href: '/ranking/' }, { label: title }]} />
+      <h1 style="margin: 0 0 0.5rem;">{title}</h1>
+      <p class="section-desc" style="margin-bottom: 1.5rem;">{desc}</p>
+      <RankingList brands={filteredBrands} />
+    </div>
+  </section>
+</BaseLayout>

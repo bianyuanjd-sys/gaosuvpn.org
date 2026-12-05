@@ -1,0 +1,157 @@
+---
+interface Props {
+  brandLabel?: string;
+  headline?: string;
+  highlight?: string;
+  badgeText?: string;
+  subText?: string;
+}
+
+const {
+  brandLabel = 'GaoSuVPN · 高速 VPN',
+  headline = '专线稳定',
+  highlight = '机场推荐',
+  badgeText = '2026 最新评测',
+  subText = '科学上网优选 · 稳定高速 · IEPL/IPLC 专线',
+} = Astro.props;
+---
+
+<div class="editorial-cover" role="img" aria-label={`${brandLabel} ${headline}${highlight} ${badgeText}`}>
+  <img
+    src="/images/ranking-cover.jpg"
+    alt={`${brandLabel} ${headline}${highlight}`}
+    class="ec-bg-img"
+    loading="eager"
+  />
+  <div class="ec-overlay">
+    <div class="ec-brand-row">
+      <span class="ec-brand">{brandLabel}</span>
+      <span class="ec-line"></span>
+      <span class="ec-star">✦</span>
+    </div>
+    <div class="ec-title-top">{headline}</div>
+    <div class="ec-title-highlight">{highlight}</div>
+    <div class="ec-pill">{badgeText}</div>
+    <div class="ec-sub">{subText}</div>
+  </div>
+</div>
+
+<style>
+  .editorial-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 290px;
+    padding: 2.25rem 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    margin: 1.25rem 0 2rem;
+    background: #f8f9fb;
+  }
+
+  .ec-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+  }
+
+  .ec-overlay {
+    position: relative;
+    z-index: 1;
+    max-width: 58%;
+  }
+
+  .ec-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .ec-brand {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #121622;
+  }
+
+  .ec-line {
+    flex: 1;
+    max-width: 120px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #9aa3b2, transparent);
+  }
+
+  .ec-star {
+    color: #d97706;
+    font-size: 1rem;
+  }
+
+  .ec-title-top {
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: #121622;
+    letter-spacing: -0.02em;
+  }
+
+  .ec-title-highlight {
+    font-size: clamp(1.95rem, 3.6vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.14;
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.85rem;
+  }
+
+  .ec-pill {
+    display: inline-block;
+    padding: 0.38rem 1.2rem;
+    border-radius: 999px;
+    background: #121622;
+    color: #fbbf24;
+    font-weight: 800;
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 6px 16px -4px rgba(18, 22, 34, 0.25);
+  }
+
+  .ec-sub {
+    font-size: 0.88rem;
+    color: #4a5263;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .editorial-cover {
+      min-height: 0;
+      height: auto;
+      padding: 1.15rem;
+    }
+    .ec-overlay {
+      max-width: 100%;
+      background: rgba(248, 249, 251, 0.88);
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .ec-title-top {
+      font-size: 1.45rem;
+    }
+    .ec-title-highlight {
+      font-size: 1.55rem;
+      margin-bottom: 0.65rem;
+    }
+    .ec-pill {
+      font-size: 0.84rem;
+      padding: 0.3rem 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

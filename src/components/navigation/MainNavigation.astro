@@ -1,0 +1,228 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navGroups = [
+  {
+    label: '推荐与排行',
+    match: ['/vpn-recommend', '/ranking'],
+    items: [
+      { title: 'VPN 推荐总览', desc: '按场景、预算与新手入门选型', href: '/vpn-recommend/' },
+      { title: '2026 机场排行榜', desc: '横排纵向透明评分与梯队榜单', href: '/ranking/' },
+      { title: 'IEPL/IPLC 专线排行', desc: '专注内网专线与晚高峰稳定', href: '/ranking/iepl-iplc/' },
+      { title: '月付防跑路推荐', desc: '坚持月付原则，降低沉没风险', href: '/vpn-recommend/monthly-vpn/' },
+    ],
+  },
+  {
+    label: '品牌与比价',
+    match: ['/brands', '/reviews', '/compare', '/pricing'],
+    items: [
+      { title: '品牌数据库', desc: '13 家机场档案与官方推广入口', href: '/brands/' },
+      { title: '深度证据评测', desc: 'A–E 五级证据评估与局限披露', href: '/reviews/' },
+      { title: '品牌横向对比', desc: '双品牌与全品牌参数同屏对比', href: '/compare/' },
+      { title: '统一价格套餐', desc: '月付 → 年付 → 一次性完整展示', href: '/pricing/' },
+    ],
+  },
+  {
+    label: '线路与专题',
+    match: ['/network', '/ai-network', '/streaming'],
+    items: [
+      { title: '全球线路技术', desc: 'IEPL / IPLC / BGP / CN2 深度解析', href: '/network/' },
+      { title: 'AI 网络专题', desc: 'ChatGPT / Claude / Gemini / Codex 排障', href: '/ai-network/' },
+      { title: '流媒体专题', desc: 'Netflix / Disney+ / YouTube 4K 优化', href: '/streaming/' },
+    ],
+  },
+  {
+    label: '客户端与教程',
+    match: ['/clients', '/tutorials'],
+    items: [
+      { title: '客户端百科', desc: '11 款开源与主流代理工具全指南', href: '/clients/' },
+      { title: 'Clash Verge Rev', desc: '桌面端 Mihomo 内核安装与 TUN 模式', href: '/clients/clash-verge-rev/' },
+      { title: 'Shadowrocket 小火箭', desc: 'iOS 订阅导入与规则分流教程', href: '/clients/shadowrocket/' },
+      { title: '新手入门教程', desc: '从零导入订阅与平台配置', href: '/tutorials/' },
+    ],
+  },
+  {
+    label: '诊断与百科',
+    match: ['/diagnostics', '/wiki', '/news'],
+    items: [
+      { title: '网络故障诊断', desc: '超时 / DNS 异常 / 晚高峰降速排查', href: '/diagnostics/' },
+      { title: '知识百科词典', desc: '18 项协议与网络核心术语定义', href: '/wiki/' },
+      { title: '行业资讯动态', desc: '客户端更新与资料变更日志', href: '/news/' },
+    ],
+  },
+];
+---
+
+<nav class="main-nav" aria-label="主导航">
+  <ul class="nav-list">
+    <li class="nav-item">
+      <a href="/" class:list={['nav-link', { active: currentPath === '/' }]}>首页</a>
+    </li>
+    {
+      navGroups.map((group) => {
+        const isActive = group.match.some((m) => currentPath.startsWith(m));
+        return (
+          <li class="nav-item has-mega">
+            <button type="button" class:list={['nav-link nav-trigger', { active: isActive }]}>
+              <span>{group.label}</span>
+              <svg class="caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mega-menu">
+              <div class="mega-list">
+                {group.items.map((item) => (
+                  <a href={item.href} class:list={['mega-card', { active: currentPath === item.href }]}>
+                    <div class="mega-card-title">{item.title}</div>
+                    <div class="mega-card-desc">{item.desc}</div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .main-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color var(--transition), background var(--transition);
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+  }
+
+  .nav-link.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .caret {
+    transition: transform var(--transition);
+  }
+
+  .has-mega:hover .caret,
+  .has-mega:focus-within .caret {
+    transform: rotate(180deg);
+  }
+
+  .mega-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 300px;
+    padding: 0.5rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    z-index: 110;
+  }
+
+  .mega-menu::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+
+  .mega-menu::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    border-radius: var(--radius-full);
+  }
+
+  .has-mega:hover .mega-menu,
+  .has-mega:focus-within .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mega-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .mega-card {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-md);
+    transition: background var(--transition);
+  }
+
+  .mega-card:hover,
+  .mega-card.active {
+    background: var(--bg-tertiary);
+  }
+
+  .mega-card-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mega-card.active .mega-card-title {
+    color: var(--accent);
+  }
+
+  .mega-card-desc {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  @media (max-width: 1024px) {
+    .main-nav {
+      display: none;
+    }
+  }
+</style>

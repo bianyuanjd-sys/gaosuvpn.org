@@ -1,0 +1,90 @@
+---
+import { PRIMARY_NAV, SITE_CONFIG } from '../../data/site';
+import DisclosureNotice from '../widgets/DisclosureNotice.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>{SITE_CONFIG.name}（{SITE_CONFIG.cnName}）</strong>
+      <p class="footer-desc">
+        {SITE_CONFIG.description}
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="页脚导航">
+      {PRIMARY_NAV.slice(1).map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+      <a href="/about/">关于我们</a>
+      <a href="/disclosure/">商业推广披露</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+
+    <DisclosureNotice variant="light" />
+
+    <div class="footer-meta">
+      <span>© 2026 {SITE_CONFIG.name} ({SITE_CONFIG.domain}). 独立第三方评测与网络技术导航，非任何代理服务官方。</span>
+      <span class="mono">最近全站核验：{SITE_CONFIG.lastUpdated}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    padding: var(--space-12) 0 var(--space-8);
+    margin-top: var(--space-16);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer-brand strong {
+    font-size: 1.125rem;
+    color: var(--text-primary);
+  }
+
+  .footer-desc {
+    color: var(--text-muted);
+    max-width: 580px;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .footer-nav a {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .footer-nav a:hover {
+    color: var(--accent-hover);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.8125rem;
+  }
+</style>

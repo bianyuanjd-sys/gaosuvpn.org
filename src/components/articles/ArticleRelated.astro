@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../cards/ArticleCard.astro';
+
+interface Props {
+  currentSlug: string;
+  currentSection: string;
+}
+
+const { currentSlug, currentSection } = Astro.props;
+const all = await getCollection('articles');
+const related = all
+  .filter((a) => a.slug !== currentSlug)
+  .sort((a, b) => {
+    const aSame = a.data.section === currentSection ? 1 : 0;
+    const bSame = b.data.section === currentSection ? 1 : 0;
+    return bSame - aSame;
+  })
+  .slice(0, 3);
+---
+
+{related.length > 0 && (
+  <section style="margin-top: 2.25rem;" aria-label="延伸阅读与相关文章">
+    <h2 class="rel-heading">延伸阅读与相关专题</h2>
+    <div class="grid-3">
+      {related.map((art) => (
+        <ArticleCard
+          href={`/${art.data.section}/${art.slug}/`}
+          title={art.data.title}
+          description={art.data.description}
+          category={art.data.category}
+          updatedAt={art.data.updatedAt}
+          readingTime={art.data.readingTime}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .rel-heading {
+    position: relative;
+    padding-left: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 1.38rem;
+    margin: 0 0 1rem;
+  }
+
+  .rel-heading::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 5px;
+    height: 1.1em;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import BrandCard from '../../components/brands/BrandCard.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="VPN 与机场品牌数据库 — 独立档案与核验状态"
+  description="浏览 GaoSuVPN 品牌库：按高端专线、性价比均衡、入门经济分类收录各品牌核心线路、AI/流媒体兼容性、风险提示与来源核验日期。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '品牌库' }]} />
+      <h1>VPN 与机场品牌数据库</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        每个品牌均建立独立结构化档案，涵盖定位、线路、协议、AI 兼容、局限性及风险提示，所有收录品牌均已完成核验。
+      </p>
+      <div class="grid-3">
+        {BRANDS.map((brand) => <BrandCard brand={brand} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

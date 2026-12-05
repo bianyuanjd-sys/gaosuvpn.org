@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ComparisonTable from '../../components/comparisons/ComparisonTable.astro';
+import { BRANDS } from '../../data/brands';
+
+const pairs = [
+  { slug: 'edgenova-vs-speedworld', title: '边缘节点 对比 速界：全线 IPLC 与 IEPL 专线参数对比' },
+  { slug: 'kuaili-vs-kosing', title: '快狸 对比 可信云：多端兼容与月付试用核对' },
+  { slug: 'shunyun-vs-gntvip', title: '瞬云 对比 光年梯：基础档案与风险提示对比' },
+];
+---
+
+<BaseLayout
+  title="VPN 与机场品牌横向对比中心"
+  description="同屏对比边缘节点、速界、快狸、可信云、瞬云、光年梯、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速 13 家品牌档案。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '品牌对比' }]} />
+      <h1>品牌横向对比中心</h1>
+      <p class="section-desc" style="margin-bottom: 1.5rem;">
+        基于统一品牌数据库字段生成横向矩阵，方便用户在 13 家已收录品牌之间核对参数与直达官网查看实时套餐。
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        {
+          pairs.map((p) => (
+            <a href={`/compare/${p.slug}/`} class="card">
+              <span class="badge badge-primary">双品牌对比</span>
+              <h2 style="font-size: 1.04rem; margin: 0.5rem 0 0;">{p.title}</h2>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>全品牌核心参数总对比表（13 家）</h2>
+      <div style="margin-top: 1rem;">
+        <ComparisonTable brands={BRANDS} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,316 @@
+import type { PricingPlan } from '../../types/domain';
+
+/**
+ * 全站唯一价格与套餐数据源（Single Source of Truth）。
+ * 数据源自 GaoSuVPN 核验库 及 niujichang / GaoSuVPN 套餐库（2026-12-05 核验）。
+ * 展示顺序固定为：月付 → 季/半年付 → 年付 → 一次性，禁止智能推荐或隐藏档位。
+ */
+export const PRICING_PLANS: PricingPlan[] = [
+  // #1 边缘节点 EdgeNova (3 档)
+  {
+    plan_id: 'edgenova-t1', brand_id: 'edgenova', brand_name: '边缘节点 (EdgeNova)', brand_slug: 'edgenova',
+    plan_name: '极界·标准套餐', tier_order: 1,
+    monthly_price: 22, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '120GB / 月', traffic_multiplier: '1x（高峰时段不降速）',
+    route_type: '全线 IPLC 专线（200+ 节点）', device_limit: '不限设备数', use_cases: ['流媒体解锁', 'AI 工具', '晚高峰主力'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    price_note: '支持月付/季付/半年付/年付；站内优惠码 xk808 立享 8 折（折后约 ¥17.6/月）。',
+  },
+  {
+    plan_id: 'edgenova-t2', brand_id: 'edgenova', brand_name: '边缘节点 (EdgeNova)', brand_slug: 'edgenova',
+    plan_name: '限时年付', tier_order: 2,
+    monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: 98, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '45GB / 月', traffic_multiplier: '1x（高峰时段不降速）',
+    route_type: '全线 IPLC 专线（200+ 节点）', device_limit: '不限设备数', use_cases: ['低流量轻量用户', '学生党年付'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    price_note: '优惠码 xk808 立享 8 折（折后约 ¥78.4/年）；支持 10 元手动重置流量。',
+  },
+  {
+    plan_id: 'edgenova-t3', brand_id: 'edgenova', brand_name: '边缘节点 (EdgeNova)', brand_slug: 'edgenova',
+    plan_name: '永久不限时100G', tier_order: 3,
+    monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: 100,
+    currency: 'CNY', monthly_traffic: '100GB（一次性不限时）', traffic_multiplier: '1x（高峰时段不降速）',
+    route_type: '全线 IPLC 专线（200+ 节点）', device_limit: '不限设备数', use_cases: ['备用流量包', '低频应急使用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    price_note: '无限时长购买后不自动重置；支持原价 90%（¥90）手动重置流量。',
+  },
+  // #2 极连云 JilianCloud (6 档)
+  {
+    plan_id: 'jlyvip-t1', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '极连云·基础套餐', tier_order: 1,
+    monthly_price: 18, quarterly_price: null, semiannual_price: null, annual_price: 172.8, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '100GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['日常办公', 'AI 访问', '流媒体解锁'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+    price_note: '支持 1 年付 8 折（¥172.8）、2 年付 7 折、3 年付 6 折；原生 IP 解锁流媒体与 ChatGPT/TikTok。',
+  },
+  {
+    plan_id: 'jlyvip-t2', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '极连云·进阶套餐', tier_order: 2,
+    monthly_price: 32, quarterly_price: null, semiannual_price: null, annual_price: 307.2, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '200GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['高频 AI 开发', '4K 流媒体'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+    price_note: '优化带宽调度，晚高峰流畅；1 年付 8 折（¥307.2）、2 年付 7 折、3 年付 6 折。',
+  },
+  {
+    plan_id: 'jlyvip-t3', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '极连云·旗舰套餐', tier_order: 3,
+    monthly_price: 61, quarterly_price: null, semiannual_price: null, annual_price: 585.6, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '500GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['重度流媒体', '多设备并发'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+  },
+  {
+    plan_id: 'jlyvip-t4', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '极连云·尊享套餐', tier_order: 4,
+    monthly_price: 122, quarterly_price: null, semiannual_price: null, annual_price: 1171.2, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '1.0TB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['超大流量下载', '团队办公'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+  },
+  {
+    plan_id: 'jlyvip-t5', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '限时年付套餐体验', tier_order: 5,
+    monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: 96, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '60GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['轻度用户年付', '日常备用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+  },
+  {
+    plan_id: 'jlyvip-t6', brand_id: 'jlyvip', brand_name: '极连云 (JilianCloud)', brand_slug: 'jlyvip',
+    plan_name: '极连云·不限时套餐', tier_order: 6,
+    monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: 399,
+    currency: 'CNY', monthly_traffic: '600GB（一次性不限时）', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['大流量不限时备用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
+    price_note: '一次性 600GB 流量包，无限时长，购买后不自动重置。',
+  },
+  // #3 光年梯 Lightyear (6 档)
+  {
+    plan_id: 'gntvip-t1', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '光年梯 入门版', tier_order: 1,
+    monthly_price: 18, quarterly_price: null, semiannual_price: null, annual_price: 172.8, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '110GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['隐私安全', 'VLESS/Hysteria2', 'AI 访问'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    price_note: '1 年付 8 折（¥172.8）、2 年付 7 折、3 年付 6 折（可叠加优惠码享折上折）。',
+  },
+  {
+    plan_id: 'gntvip-t2', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '光年梯 晋级版', tier_order: 2,
+    monthly_price: 34, quarterly_price: null, semiannual_price: null, annual_price: 326.4, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '220GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['日常办公', '4K 流媒体', 'ChatGPT/TikTok'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    price_note: '1 年付 8 折（¥326.4）、2 年付 7 折、3 年付 6 折；原生 IP 解锁主流媒体。',
+  },
+  {
+    plan_id: 'gntvip-t3', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '光年梯 专业版', tier_order: 3,
+    monthly_price: 68, quarterly_price: null, semiannual_price: null, annual_price: 652.8, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '450GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['重度开发', '多终端并发'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+  },
+  {
+    plan_id: 'gntvip-t4', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '光年梯 至尊版', tier_order: 4,
+    monthly_price: 130, quarterly_price: null, semiannual_price: null, annual_price: 1248, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '900GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['大流量下载', '团队工作室'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+  },
+  {
+    plan_id: 'gntvip-t5', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '年付限时套餐', tier_order: 5,
+    monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: 89, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '50GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
+    route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['轻度查询', '低成本年付备用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    price_note: '按购买日起算每 30 天自动重置/更新流量。',
+  },
+  {
+    plan_id: 'gntvip-t6', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
+    plan_name: '独享私人专线节点', tier_order: 6,
+    monthly_price: 680, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '500GB / 月', traffic_multiplier: '1x（私人专线独享）',
+    route_type: '私人专线独享节点', device_limit: '不限设备数', use_cases: ['企业外贸独享 IP', '高保密专线'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+  },
+  // #4 速界 SpeedWorld (4 档)
+  {
+    plan_id: 'speedworld-t1', brand_id: 'speedworld', brand_name: '速界 (SpeedWorld)', brand_slug: 'speedworld',
+    plan_name: '极速版', tier_order: 1,
+    monthly_price: 25, quarterly_price: 71, semiannual_price: 135, annual_price: 255, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '150GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 企业级专线（160+ 节点）', device_limit: '不限设备数', use_cases: ['游戏加速', '4K 流媒体'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY',
+    price_note: '核验记录标注活动起步 ¥15.0/月起，常规极速版 ¥25/月。',
+  },
+  {
+    plan_id: 'speedworld-t2', brand_id: 'speedworld', brand_name: '速界 (SpeedWorld)', brand_slug: 'speedworld',
+    plan_name: '超速版', tier_order: 2,
+    monthly_price: 50, quarterly_price: 142, semiannual_price: 270, annual_price: 510, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '300GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 企业级专线', device_limit: '不限设备数', use_cases: ['高频 AI 开发', '重度流媒体'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY',
+  },
+  {
+    plan_id: 'speedworld-t3', brand_id: 'speedworld', brand_name: '速界 (SpeedWorld)', brand_slug: 'speedworld',
+    plan_name: '光速版', tier_order: 3,
+    monthly_price: 100, quarterly_price: 285, semiannual_price: 540, annual_price: 1020, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '600GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 企业级专线', device_limit: '不限设备数', use_cases: ['团队与多终端重度使用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY',
+  },
+  {
+    plan_id: 'speedworld-t4', brand_id: 'speedworld', brand_name: '速界 (SpeedWorld)', brand_slug: 'speedworld',
+    plan_name: '跃迁版', tier_order: 4,
+    monthly_price: 200, quarterly_price: 570, semiannual_price: null, annual_price: 2040, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '1200GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 企业级专线', device_limit: '不限设备数', use_cases: ['超大流量下载与工作室'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY',
+  },
+  // #5 快狸 KuaiLi (4 档)
+  {
+    plan_id: 'kuaili-t1', brand_id: 'kuaili', brand_name: '快狸 (KuaiLi)', brand_slug: 'kuaili',
+    plan_name: '月猩小包', tier_order: 1,
+    monthly_price: 15, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '50GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'BGP 中转 + 专线备份（140+ 节点）', device_limit: '不限设备数', use_cases: ['新手入门', '轻度查阅'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU',
+  },
+  {
+    plan_id: 'kuaili-t2', brand_id: 'kuaili', brand_name: '快狸 (KuaiLi)', brand_slug: 'kuaili',
+    plan_name: '小狸基础版', tier_order: 2,
+    monthly_price: 22, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '100GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'BGP 中转 + 专线备份', device_limit: '不限设备数', use_cases: ['日常追剧', 'AI 工具'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU',
+  },
+  {
+    plan_id: 'kuaili-t3', brand_id: 'kuaili', brand_name: '快狸 (KuaiLi)', brand_slug: 'kuaili',
+    plan_name: '灵狸标准版', tier_order: 3,
+    monthly_price: 35, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '250GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'BGP 中转 + 专线备份', device_limit: '不限设备数', use_cases: ['4K 视频', '多设备并发'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU',
+  },
+  {
+    plan_id: 'kuaili-t4', brand_id: 'kuaili', brand_name: '快狸 (KuaiLi)', brand_slug: 'kuaili',
+    plan_name: '夜狸强化版', tier_order: 4,
+    monthly_price: 95, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '500GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'BGP 中转 + 专线备份', device_limit: '不限设备数', use_cases: ['大流量下载与团队使用'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU',
+  },
+  // #6 可信云 Kosing (4 档)
+  {
+    plan_id: 'kosing-t1', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
+    plan_name: '月付小流量包', tier_order: 1,
+    monthly_price: 15, quarterly_price: null, semiannual_price: null, annual_price: 96, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '60GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 专线（110+ 节点）', device_limit: 'Win/Mac/iOS/Android', use_cases: ['隐私加密', '轻度日常'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+  },
+  {
+    plan_id: 'kosing-t2', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
+    plan_name: '基础版', tier_order: 2,
+    monthly_price: 25, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '150GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['日常追剧与办公'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+  },
+  {
+    plan_id: 'kosing-t3', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
+    plan_name: '标准版', tier_order: 3,
+    monthly_price: 50, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '300GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['高频 AI 与 4K 流媒体'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+  },
+  {
+    plan_id: 'kosing-t4', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
+    plan_name: '专业版', tier_order: 4,
+    monthly_price: 100, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '600GB / 月', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['大流量需求'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+  },
+  // #7 大佬云
+  {
+    plan_id: 'dalaoyun-t1', brand_id: 'dalaoyun', brand_name: '大佬云', brand_slug: 'dalaoyun',
+    plan_name: '多线 IEPL 起步档（7折）', tier_order: 1,
+    monthly_price: 16.1, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: '多线 IEPL（180+ 节点 · 约500Mbps）', device_limit: '多终端同时使用', use_cases: ['家庭共享', 'AI 工具'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://liu01.dalaoyunaff.com/#/?code=LqIwc3Nf',
+    price_note: '原价 ¥23/月，使用优惠码 dly88 折后 ¥16.10/月起。',
+  },
+  // #8 云界线
+  {
+    plan_id: 'yunjiexian-t1', brand_id: 'yunjiexian', brand_name: '云界线', brand_slug: 'yunjiexian',
+    plan_name: 'IEPL 基础方案（7折）', tier_order: 1,
+    monthly_price: 15.4, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 基础方案（120+ 节点 · 约420Mbps）', device_limit: '全平台客户端', use_cases: ['轻量需求', '第二备用线路'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://youxia01.yunjiexianaff.com/#/?code=XSJTV7XT',
+    price_note: '原价 ¥22/月，使用优惠码 yjx888 折后 ¥15.40/月起。',
+  },
+  // #9 环球梯
+  {
+    plan_id: 'huanqiuti-t1', brand_id: 'huanqiuti', brand_name: '环球梯', brand_slug: 'huanqiuti',
+    plan_name: 'BGP+IEPL 入门档（7折）', tier_order: 1,
+    monthly_price: 15.4, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: 'BGP+IEPL（100+ 节点 · 约440Mbps）', device_limit: '全平台客户端', use_cases: ['新手入门', '轻办公'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://123pps01.huanqiutiaff.com/#/?code=1T3PsUTF',
+    price_note: '原价 ¥22/月，使用优惠码 HQ66 折后 ¥15.40/月起。',
+  },
+  // #10 闪电鼠
+  {
+    plan_id: 'shandianshu-t1', brand_id: 'shandianshu', brand_name: '闪电鼠', brand_slug: 'shandianshu',
+    plan_name: 'IEPL 双入口主线档（7折）', tier_order: 1,
+    monthly_price: 15.4, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 双入口（110+ 节点 · 约520Mbps）', device_limit: '全平台客户端', use_cases: ['日常办公', '4K 视频'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://eothvip01.shandianshuaff.com/#/?code=EfJpujr9',
+    price_note: '原价 ¥22/月，使用优惠码 sd88 折后 ¥15.40/月起。',
+  },
+  // #11 榴莲云
+  {
+    plan_id: 'liulianyun-t1', brand_id: 'liulianyun', brand_name: '榴莲云', brand_slug: 'liulianyun',
+    plan_name: 'IPLC/IEPL 组合档（7折）', tier_order: 1,
+    monthly_price: 16.8, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: 'IPLC/IEPL 组合（120+ 节点 · 约480Mbps）', device_limit: '全平台客户端', use_cases: ['流媒体均衡', '高清视频'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v',
+    price_note: '原价 ¥24/月，使用优惠码 ll88 折后 ¥16.80/月起。',
+  },
+  // #12 神行加速
+  {
+    plan_id: 'shenxing-t1', brand_id: 'shenxing', brand_name: '神行加速', brand_slug: 'shenxing',
+    plan_name: 'IEPL 智能选路档（7折）', tier_order: 1,
+    monthly_price: 16.1, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '以官网实时档位为准', traffic_multiplier: '以官网为准',
+    route_type: 'IEPL 智能选路（100+ 节点 · 约460Mbps）', device_limit: '移动端与桌面全平台', use_cases: ['手机平板切换', '日常浏览'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://fugui0077.shenxingaff.com/#/?code=5L345JjO',
+    price_note: '原价 ¥23/月，使用优惠码 sx0077 折后 ¥16.10/月起。',
+  },
+  // #13 瞬云
+  {
+    plan_id: 'shunyun-t1', brand_id: 'shunyun', brand_name: '瞬云', brand_slug: 'shunyun',
+    plan_name: '轻量月付 / 按量付费', tier_order: 1,
+    monthly_price: 20, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
+    currency: 'CNY', monthly_traffic: '按月或按量计费', traffic_multiplier: '以官网为准',
+    route_type: '轻量极速节点（80+ 节点）', device_limit: 'Win/Android/Linux', use_cases: ['轻量备用', '按量计费'],
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://ddd.jichang.best/#/register?code=M4UujXjz',
+  },
+];
+
+export function getPlansByBrand(brandId: string): PricingPlan[] {
+  return PRICING_PLANS.filter((p) => p.brand_id === brandId).sort(
+    (a, b) => a.tier_order - b.tier_order
+  );
+}

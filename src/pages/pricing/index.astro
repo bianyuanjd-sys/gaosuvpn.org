@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import PricingGrid from '../../components/pricing/PricingGrid.astro';
+import CouponGrid from '../../components/pricing/CouponGrid.astro';
+import DisclosureNotice from '../../components/widgets/DisclosureNotice.astro';
+import { PRICING_PLANS } from '../../data/pricing/plans';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="VPN 与机场价格套餐数据库（月付 / 年付 / 一次性）"
+  description="全站统一管理的 VPN 与机场套餐价格对比库，严格按月付 → 年付 → 一次性顺序完整展示所有档位，标注流量倍率与资料来源。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '价格套餐' }]} />
+      <h1>统一价格套餐数据库</h1>
+      <p class="section-desc" style="margin-bottom: 1rem;">
+        所有套餐数据统一由单一数据源渲染，禁止跨页面冲突数据。展示顺序固定为：<strong>月付 → 季/半年付 → 年付 → 一次性</strong>，完整展示已建档的全部档位，不设任何“智能推荐”或隐藏档位。
+      </p>
+
+      <div class="answer-first">
+        <div class="answer-first-label">比价原则提示</div>
+        <p style="margin: 0;">
+          衡量机场套餐性价比时，请结合<strong>节点流量倍率</strong>（如 2x 倍率实际消耗双倍流量）与<strong>月付风险控制</strong>综合评估。未单独设定的计费周期统一以「—」标注。
+        </p>
+      </div>
+
+      <PricingGrid plans={PRICING_PLANS} showBrandColumn={true} />
+
+      <div id="coupons" style="margin-top: 2.5rem;">
+        <h2 style="margin-bottom: 0.5rem;">全站品牌官方优惠码汇总</h2>
+        <p class="section-desc" style="margin-bottom: 1.15rem;">
+          点击下方「复制优惠码」并在对应品牌官网结算页粘贴使用，即可享受专属折扣。
+        </p>
+        <CouponGrid brands={BRANDS} />
+      </div>
+
+      <div style="margin-top: 1.75rem;">
+        <DisclosureNotice />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

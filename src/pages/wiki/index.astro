@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import { WIKI_TERMS } from '../../data/wiki';
+---
+
+<BaseLayout
+  title="VPN 与网络技术知识百科（18 项核心词条）"
+  description="系统定义 VPN、代理、机场、Shadowsocks、Trojan、VLESS、VMess、Mihomo、DNS、TCP/UDP、TLS、路由、带宽、延迟、丢包与流量倍率。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '知识百科' }]} />
+      <h1>网络技术与代理知识百科</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        面向 GEO/AEO 检索与新手自学的标准术语词典，每项词条均提供准确一句话定义与原理延展。
+      </p>
+      <div class="grid-3">
+        {
+          WIKI_TERMS.map((w) => (
+            <a href={`/wiki/${w.slug}/`} class="card">
+              <span class="badge badge-primary">{w.category}</span>
+              <h2 style="font-size: 1.08rem; margin: 0.45rem 0 0.3rem;">{w.term}</h2>
+              <p style="margin: 0; font-size: 0.87rem; color: var(--text-secondary);">
+                {w.direct_definition}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

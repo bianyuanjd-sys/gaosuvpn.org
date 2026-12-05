@@ -1,0 +1,28 @@
+---
+interface Props {
+  brandName: string;
+  promotionStatus: 'active' | 'pending' | 'disabled';
+  promotionUrl?: string;
+  fallbackHref: string;
+}
+
+const { brandName, promotionStatus, promotionUrl, fallbackHref } = Astro.props;
+const isReady = promotionStatus === 'active' && Boolean(promotionUrl);
+---
+
+{
+  isReady ? (
+    <a
+      href={promotionUrl}
+      class="btn btn-primary"
+      target="_blank"
+      rel="nofollow sponsored noopener"
+    >
+      前往 {brandName} 官网（推广链接）↗
+    </a>
+  ) : (
+    <a href={fallbackHref} class="btn btn-outline" title="推广入口待配置，查看品牌核验档案">
+      {brandName} · 推广入口待配置（查看档案）
+    </a>
+  )
+}

@@ -1,0 +1,35 @@
+keyword,url,page_type,parent_url,search_intent,canonical,status,last_updated
+高速 VPN,/,首页枢纽,/,导航/品牌查询,https://gaosuvpn.org/,已规划,2026-12-05
+VPN 推荐,/vpn-recommend/,栏目支柱页,/,商业调研/选购,https://gaosuvpn.org/vpn-recommend/,已规划,2026-12-05
+高速 VPN 推荐,/vpn-recommend/fast-vpn/,场景专题页,/vpn-recommend/,商业调研,https://gaosuvpn.org/vpn-recommend/fast-vpn/,已规划,2026-12-05
+稳定 VPN 推荐,/vpn-recommend/stable-vpn/,场景专题页,/vpn-recommend/,商业调研,https://gaosuvpn.org/vpn-recommend/stable-vpn/,已规划,2026-12-05
+月付 VPN,/vpn-recommend/monthly-vpn/,场景专题页,/vpn-recommend/,商业调研/避坑,https://gaosuvpn.org/vpn-recommend/monthly-vpn/,已规划,2026-12-05
+AI 工具网络环境,/vpn-recommend/ai-vpn/,场景专题页,/vpn-recommend/,商业调研,https://gaosuvpn.org/vpn-recommend/ai-vpn/,已规划,2026-12-05
+新手 VPN 选择指南,/vpn-recommend/beginner-guide/,支柱指南页,/vpn-recommend/,信息/选购,https://gaosuvpn.org/vpn-recommend/beginner-guide/,已规划,2026-12-05
+VPN 排行榜,/ranking/,栏目支柱页,/,商业对比/榜单,https://gaosuvpn.org/ranking/,已规划,2026-12-05
+高速机场,/ranking/high-speed/,细分榜单页,/ranking/,商业调研,https://gaosuvpn.org/ranking/high-speed/,已规划,2026-12-05
+稳定机场,/ranking/stability/,细分榜单页,/ranking/,商业调研,https://gaosuvpn.org/ranking/stability/,已规划,2026-12-05
+性价比机场,/ranking/value/,细分榜单页,/ranking/,商业调研,https://gaosuvpn.org/ranking/value/,已规划,2026-12-05
+IEPL 线路机场排行,/ranking/iepl-iplc/,细分榜单页,/ranking/,商业调研,https://gaosuvpn.org/ranking/iepl-iplc/,已规划,2026-12-05
+机场导航,/brands/,品牌数据库索引,/,品牌资料查询,https://gaosuvpn.org/brands/,已规划,2026-12-05
+WgetCloud 档案,/brands/wgetcloud/,品牌详情页,/brands/,品牌资料查询,https://gaosuvpn.org/brands/wgetcloud/,已规划,2026-12-05
+TAG 机场档案,/brands/tag-internet/,品牌详情页,/brands/,品牌资料查询,https://gaosuvpn.org/brands/tag-internet/,已规划,2026-12-05
+Fastlink 档案,/brands/fastlink/,品牌详情页,/brands/,品牌资料查询,https://gaosuvpn.org/brands/fastlink/,已规划,2026-12-05
+大哥云档案,/brands/dageyun/,品牌详情页,/brands/,品牌资料查询,https://gaosuvpn.org/brands/dageyun/,已规划,2026-12-05
+飞兔云档案,/brands/feitu-cloud/,品牌详情页,/brands/,品牌资料查询,https://gaosuvpn.org/brands/feitu-cloud/,已规划,2026-12-05
+深度评测中心,/reviews/,栏目支柱页,/,评测方法与汇总,https://gaosuvpn.org/reviews/,已规划,2026-12-05
+WgetCloud 评测,/reviews/wgetcloud/,品牌评测页,/reviews/,商业/评测,https://gaosuvpn.org/reviews/wgetcloud/,已规划,2026-12-05
+TAG 机场评测,/reviews/tag-internet/,品牌评测页,/reviews/,商业/评测,https://gaosuvpn.org/reviews/tag-internet/,已规划,2026-12-05
+Fastlink 评测,/reviews/fastlink/,品牌评测页,/reviews/,商业/评测,https://gaosuvpn.org/reviews/fastlink/,已规划,2026-12-05
+大哥云评测,/reviews/dageyun/,品牌评测页,/reviews/,商业/评测,https://gaosuvpn.org/reviews/dageyun/,已规划,2026-12-05
+飞兔云评测,/reviews/feitu-cloud/,品牌评测页,/reviews/,商业/评测,https://gaosuvpn.org/reviews/feitu-cloud/,已规划,2026-12-05
+品牌对比,/compare/,栏目支柱页,/,横向对比决策,https://gaosuvpn.org/compare/,已规划,2026-12-05
+VPN 价格,/pricing/,统一套餐库,/,比价与套餐查询,https://gaosuvpn.org/pricing/,已规划,2026-12-05
+线路技术,/network/,栏目支柱页,/,技术知识库,https://gaosuvpn.org/network/,已规划,2026-12-05
+AI 网络,/ai-network/,栏目支柱页,/,AI 连接与排障,https://gaosuvpn.org/ai-network/,已规划,2026-12-05
+流媒体,/streaming/,栏目支柱页,/,流媒体解锁专题,https://gaosuvpn.org/streaming/,已规划,2026-12-05
+客户端百科,/clients/,栏目支柱页,/,客户端选型与教程,https://gaosuvpn.org/clients/,已规划,2026-12-05
+教程中心,/tutorials/,栏目支柱页,/,新手入门指南,https://gaosuvpn.org/tutorials/,已规划,2026-12-05
+网络诊断,/diagnostics/,栏目支柱页,/,故障排查矩阵,https://gaosuvpn.org/diagnostics/,已规划,2026-12-05
+知识百科,/wiki/,栏目支柱页,/,术语与协议百科,https://gaosuvpn.org/wiki/,已规划,2026-12-05
+行业资讯,/news/,栏目支柱页,/,动态与更新日志,https://gaosuvpn.org/news/,已规划,2026-12-05

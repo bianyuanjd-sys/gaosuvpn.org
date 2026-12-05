@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+const topics = getTopicsBySection('vpn-recommend');
+const articles = (await getCollection('articles')).filter((a) => a.data.section === 'vpn-recommend');
+---
+
+<BaseLayout
+  title="VPN 推荐与机场选购专题 — 按场景与预算选择"
+  description="覆盖高速 VPN、稳定 VPN、月付 VPN、AI 专用、流媒体与新手指南的场景化选购专题。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'VPN 推荐' }]} />
+      <h1>VPN 推荐与场景化选购专题</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        不搞千篇一律的万能榜单，按预算周期、网络稳定度与真实用途拆分决策入口。
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        {
+          topics.map((t) => (
+            <a href={`/vpn-recommend/${t.slug}/`} class="card">
+              <span class="badge badge-primary">场景专题</span>
+              <h2 style="font-size: 1.08rem; margin: 0.45rem 0 0.35rem;">{t.title}</h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">{t.description}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>深度选购指南文章</h2>
+      <div class="grid-2" style="margin-top: 1rem;">
+        {
+          articles.map((a) => (
+            <ArticleCard
+              href={`/vpn-recommend/${a.slug}/`}
+              title={a.data.title}
+              description={a.data.description}
+              category={a.data.category}
+              updatedAt={a.data.updatedAt}
+              readingTime={a.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

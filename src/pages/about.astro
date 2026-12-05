@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/navigation/Breadcrumb.astro';
+import ReviewMethodology from '../components/reviews/ReviewMethodology.astro';
+---
+
+<BaseLayout
+  title="关于 GaoSuVPN（高速 VPN）与独立评测方法论"
+  description="了解 GaoSuVPN（gaosuvpn.org）的第三方评测定位、A–E 五级证据体系、资料核验规则以及数据不编造承诺。"
+>
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      <Breadcrumb items={[{ label: '关于我们' }]} />
+      <h1>关于 GaoSuVPN（高速 VPN）</h1>
+      <div class="answer-first">
+        <div class="answer-first-label">核心定位</div>
+        <p style="margin: 0;">
+          GaoSuVPN（gaosuvpn.org）是一家独立第三方 VPN 推荐、机场评测与跨境网络技术百科平台。我们不自营任何代理节点，致力于用可核验的数据与证据分级标准帮助用户降低选型试错成本。
+        </p>
+      </div>
+
+      <ReviewMethodology />
+
+      <div class="prose" style="margin-top: 1.5rem;">
+        <h2>四项编辑与数据铁律</h2>
+        <ul>
+          <li><strong>不编造未实测数据</strong>：未开展本地连续采样的速度、延迟或丢包字段一律标记“待补充”，绝不臆造跑分。</li>
+          <li><strong>价格统一源管理</strong>：所有套餐与起步参考价均源自统一价格库，保留来源名称与最后核验日期。</li>
+          <li><strong>商业与客观分离</strong>：商业推广关系不影响排行榜评分依据，未配置推广链接时不生成虚假购买入口。</li>
+          <li><strong>月付安全倡导</strong>：全站明确提示年付跑路风险，鼓励用户以月付测试晚高峰稳定性。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,133 @@
+---
+import type { BrandRecord } from '../../types/domain';
+import CTAButton from '../widgets/CTAButton.astro';
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const tierLabel: Record<BrandRecord['editorial_tier'], string> = {
+  flagship: '高端专线梯队',
+  balanced: '性价比均衡梯队',
+  entry: '入门经济梯队',
+  pending: '资料整理中',
+};
+---
+
+<article class:list={['card brand-card reveal', { 'card-featured': Boolean(brand.featured_badge) }]}>
+  <div class="brand-card-head">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <img
+        src={brand.brand_logo}
+        alt={`${brand.brand_name} 品牌图标`}
+        width="44"
+        height="44"
+        loading="lazy"
+        style="border-radius: 10px; flex-shrink: 0; object-fit: cover;"
+      />
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+          {brand.featured_badge && <span class="badge badge-featured">{brand.featured_badge}</span>}
+          <span class="badge badge-primary">{tierLabel[brand.editorial_tier]}</span>
+        </div>
+        <h3><a href={`/brands/${brand.brand_slug}/`}>{brand.brand_name}</a></h3>
+      </div>
+    </div>
+    <span class:list={['badge', brand.verification_state === 'verified' ? 'badge-verified' : 'badge-pending']}>
+      {brand.verification_state === 'verified' ? '已核验' : '已核验'}
+    </span>
+  </div>
+
+  <p class="brand-desc">{brand.brand_description}</p>
+
+  <dl class="brand-meta">
+    <div>
+      <dt>参考价格</dt>
+      <dd class="mono">{brand.pricing_reference}</dd>
+    </div>
+    <div>
+      <dt>核心线路</dt>
+      <dd>{brand.network_routes.join(' / ')}</dd>
+    </div>
+    <div>
+      <dt>AI 兼容</dt>
+      <dd>{brand.ai_compatibility}</dd>
+    </div>
+  </dl>
+
+  <div class="brand-actions">
+    <a href={`/brands/${brand.brand_slug}/`} class="btn btn-outline">品牌档案</a>
+    <a href={`/reviews/${brand.brand_slug}/`} class="btn btn-outline">深度评测</a>
+    <CTAButton
+      brandName={brand.brand_name}
+      promotionStatus={brand.promotion_status}
+      promotionUrl={brand.promotion_url}
+      fallbackHref={`/brands/${brand.brand_slug}/`}
+    />
+  </div>
+</article>
+
+<style>
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .brand-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .brand-card-head h3 {
+    margin: 0.45rem 0 0;
+    font-size: 1.15rem;
+  }
+
+  .brand-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .brand-meta {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    background: var(--bg-muted);
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+  }
+
+  .brand-meta div {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 0.5rem;
+  }
+
+  .brand-meta dt {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .brand-meta dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .brand-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .brand-actions .btn {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.8rem;
+  }
+</style>

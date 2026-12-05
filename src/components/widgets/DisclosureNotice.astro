@@ -1,0 +1,49 @@
+---
+import { SITE_CONFIG } from '../../data/site';
+
+interface Props {
+  variant?: 'light' | 'dark';
+  customText?: string;
+}
+
+const { variant = 'light', customText } = Astro.props;
+---
+
+<aside
+  class:list={['disclosure-box', variant === 'dark' ? 'is-dark' : 'is-light']}
+  aria-label="商业推广披露"
+>
+  <strong>商业与评测独立声明：</strong>
+  <span>{customText ?? SITE_CONFIG.disclosureShort}</span>
+  <a href="/disclosure/">查看完整披露规则 →</a>
+</aside>
+
+<style>
+  .disclosure-box {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .is-light {
+    background: rgba(217, 119, 6, 0.08);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    color: var(--text-secondary);
+  }
+
+  .is-dark {
+    background: rgba(19, 30, 54, 0.9);
+    border: 1px solid var(--border-dark);
+    color: var(--text-on-dark-muted);
+  }
+
+  .is-dark strong {
+    color: var(--accent-cyan);
+  }
+
+  a {
+    margin-left: 0.4rem;
+    font-weight: 600;
+  }
+</style>

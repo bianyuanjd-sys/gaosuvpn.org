@@ -1,0 +1,98 @@
+---
+import type { BrandRecord } from '../../types/domain';
+
+interface Props {
+  brands: BrandRecord[];
+}
+
+const { brands } = Astro.props;
+const couponBrands = brands.filter((b) => Boolean(b.coupon_code));
+---
+
+<div class="coupon-grid" aria-label="全站品牌专属优惠码列表">
+  {
+    couponBrands.map((brand) => (
+      <article class:list={['coupon-card', 'reveal', { 'coupon-card-featured': brand.brand_id === 'edgenova' }]}>
+        <div class="coupon-card-head">
+          <div class="coupon-brand">
+            <img src={brand.brand_logo} alt={`${brand.brand_name} 图标`} class="coupon-logo" loading="lazy" />
+            <div>
+              <a href={`/brands/${brand.brand_slug}/`} class="coupon-brand-name">
+                {brand.brand_name}
+              </a>
+              <div class="coupon-brand-sub">{brand.pricing_reference.split('；')[0]}</div>
+            </div>
+          </div>
+          <div class="coupon-badges">
+            {brand.brand_id === 'edgenova' && <span class="badge badge-featured">全站主推</span>}
+            {brand.coupon_discount && <span class="badge badge-discount">{brand.coupon_discount}</span>}
+          </div>
+        </div>
+
+        <div class="coupon-code-row">
+          <div class="coupon-code-box">
+            <span class="coupon-label">优惠码</span>
+            <code class="coupon-code">{brand.coupon_code}</code>
+          </div>
+          <button type="button" class="coupon-copy-btn" data-copy-code={brand.coupon_code}>
+            复制优惠码
+          </button>
+        </div>
+
+        <div class="coupon-card-foot">
+          <a href={`/brands/${brand.brand_slug}/`} class="coupon-detail-link">查看品牌档案</a>
+          <a
+            href={brand.promotion_url || brand.brand_website}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class="coupon-visit-link"
+          >
+            官网下单使用 →
+          </a>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-copy-code]');
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy-code') || '';
+        if (!code) return;
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          } catch (_) {}
+        }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        if (copied) {
+          const prev = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.textContent = prev || '复制优惠码';
+            btn.classList.remove('is-copied');
+          }, 1800);
+        }
+      });
+    });
+  })();
+</script>

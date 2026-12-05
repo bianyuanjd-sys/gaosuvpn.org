@@ -1,0 +1,168 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+  depth?: 2 | 3;
+}
+
+interface Props {
+  items: TocItem[];
+  title?: string;
+}
+
+const { items, title = '目录' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class="toc-wrapper">
+    <!-- Desktop sticky TOC -->
+    <nav class="toc-nav toc-desktop" aria-label="文章目录">
+      <div class="toc-title">{title}</div>
+      <ul class="toc-list">
+        {items.map((item) => (
+          <li class:list={[{ 'toc-depth-3': item.depth === 3 }]}>
+            <a href={`#${item.id}`} class="toc-link" data-toc-id={item.id}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile collapsible TOC -->
+    <details class="toc-mobile">
+      <summary class="toc-mobile-trigger">
+        <span>展开{title}（{items.length} 节）</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </summary>
+      <ul class="toc-list toc-mobile-list">
+        {items.map((item) => (
+          <li class:list={[{ 'toc-depth-3': item.depth === 3 }]}>
+            <a href={`#${item.id}`} class="toc-link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </div>
+)}
+
+<script is:inline>
+  (() => {
+    const links = Array.from(document.querySelectorAll('.toc-desktop .toc-link[data-toc-id]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const targets = links
+      .map((l) => document.getElementById(l.getAttribute('data-toc-id') || ''))
+      .filter(Boolean);
+    if (!targets.length) return;
+
+    const setActive = (id) => {
+      links.forEach((l) => {
+        l.classList.toggle('active', l.getAttribute('data-toc-id') === id);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0.05 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    setActive(targets[0].id);
+  })();
+</script>
+
+<style>
+  .toc-nav {
+    padding: var(--space-1) 0;
+  }
+
+  .toc-title {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+    padding-left: var(--space-3);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .toc-link {
+    display: block;
+    padding: var(--space-1) var(--space-3);
+    color: var(--text-muted);
+    border-left: 2px solid var(--border-subtle);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .toc-link:hover,
+  .toc-link.active {
+    color: var(--accent-hover);
+    border-left-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .toc-depth-3 .toc-link {
+    padding-left: var(--space-6);
+    font-size: 0.75rem;
+  }
+
+  .toc-mobile {
+    display: none;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    padding: 0.65rem 0.9rem;
+  }
+
+  .toc-mobile-trigger {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .toc-mobile-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-mobile-list {
+    margin-top: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 1024px) {
+    .toc-desktop {
+      display: none;
+    }
+    .toc-mobile {
+      display: block;
+    }
+  }
+</style>

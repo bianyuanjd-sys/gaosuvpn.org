@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output & Astro cache
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+const topics = getTopicsBySection('diagnostics');
+const articles = (await getCollection('articles')).filter((a) => a.data.section === 'diagnostics');
+---
+
+<BaseLayout
+  title="网络故障诊断中心 — 连接失败 / 节点超时 / DNS 异常排查"
+  description="覆盖连接失败、节点全部 Timeout、延迟过高、丢包、DNS 污染、订阅更新失败与晚高峰速度下降的分步诊断工具箱。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '网络诊断' }]} />
+      <h1>网络故障诊断中心</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        按症状快速定位故障层级（本地时间 / 客户端端口 / DNS 解析 / 路由拥堵），并提供可执行的修复步骤。
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        {
+          topics.map((t) => (
+            <a href={`/diagnostics/${t.slug}/`} class="card">
+              <span class="badge badge-risk">故障排查</span>
+              <h2 style="font-size: 1.08rem; margin: 0.45rem 0 0.35rem;">{t.title}</h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">{t.description}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>系统排障手册</h2>
+      <div class="grid-2" style="margin-top: 1rem;">
+        {
+          articles.map((a) => (
+            <ArticleCard
+              href={`/diagnostics/${a.slug}/`}
+              title={a.data.title}
+              description={a.data.description}
+              category={a.data.category}
+              updatedAt={a.data.updatedAt}
+              readingTime={a.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

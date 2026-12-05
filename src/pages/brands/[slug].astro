@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import PricingGrid from '../../components/pricing/PricingGrid.astro';
+import CTAButton from '../../components/widgets/CTAButton.astro';
+import DisclosureNotice from '../../components/widgets/DisclosureNotice.astro';
+import { BRANDS } from '../../data/brands';
+import { getPlansByBrand } from '../../data/pricing/plans';
+import { getReviewBySlug } from '../../data/reviews';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.brand_slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const plans = getPlansByBrand(brand.brand_id);
+const review = getReviewBySlug(brand.brand_slug);
+---
+
+<BaseLayout
+  title={`${brand.brand_name} 品牌档案 — 线路、套餐参考与风险提示`}
+  description={brand.brand_description}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '品牌库', href: '/brands/' }, { label: brand.brand_name }]} />
+
+      <div class="brand-hero card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.6rem;">
+            <img
+              src={brand.brand_logo}
+              alt={`${brand.brand_name} Logo`}
+              width="56"
+              height="56"
+              style="border-radius: 12px; flex-shrink: 0; object-fit: cover;"
+            />
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
+                {brand.featured_badge && <span class="badge badge-featured">{brand.featured_badge}</span>}
+                <span class="badge badge-primary">{brand.brand_type}</span>
+              </div>
+              <h1 style="margin: 0.35rem 0 0;">{brand.brand_name}</h1>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); margin: 0 0 1rem; max-width: 68ch;">
+            {brand.brand_description}
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <CTAButton
+              brandName={brand.brand_name}
+              promotionStatus={brand.promotion_status}
+              promotionUrl={brand.promotion_url}
+              fallbackHref={`/brands/${brand.brand_slug}/`}
+            />
+            {review && (
+              <a href={`/reviews/${review.review_slug}/`} class="btn btn-primary">
+                查看深度评测报告 →
+              </a>
+            )}
+            <a href="/compare/" class="btn btn-outline">横向对比其他品牌</a>
+          </div>
+        </div>
+        <div class="brand-facts">
+          <div><strong>品牌定位：</strong>{brand.brand_positioning}</div>
+          <div><strong>参考价格：</strong><span class="mono">{brand.pricing_reference}</span></div>
+          <div><strong>核验日期：</strong><span class="mono">{brand.last_verified}</span></div>
+          <div><strong>推广状态：</strong>{brand.promotion_disclosure}</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h2>核心特色与技术参数</h2>
+          <ul>
+            {brand.brand_features.map((f) => <li>{f}</li>)}
+          </ul>
+          <dl class="kv-list">
+            <div><dt>核心线路</dt><dd>{brand.network_routes.join('、')}</dd></div>
+            <div><dt>支持协议</dt><dd>{brand.protocols.join('、')}</dd></div>
+            <div><dt>兼容客户端</dt><dd>{brand.supported_clients.join('、')}</dd></div>
+            <div><dt>AI 兼容</dt><dd>{brand.ai_compatibility}</dd></div>
+            <div><dt>流媒体</dt><dd>{brand.streaming_support}</dd></div>
+            <div><dt>设备与客服</dt><dd>{brand.device_support} / {brand.customer_service}</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h2>优势、不足与风险提示</h2>
+          <h3 style="color: var(--accent-emerald); font-size: 1rem;">主要优势</h3>
+          <ul>{brand.advantages.map((a) => <li>{a}</li>)}</ul>
+          <h3 style="color: var(--accent-amber); font-size: 1rem;">局限性</h3>
+          <ul>{brand.limitations.map((l) => <li>{l}</li>)}</ul>
+          <h3 style="color: var(--accent-rose); font-size: 1rem;">使用与避坑提示</h3>
+          <ul>{brand.risk_notes.map((r) => <li>{r}</li>)}</ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <h2 style="margin-bottom: 0.75rem;">统一套餐参考（月付 → 年付 → 一次性）</h2>
+        <PricingGrid plans={plans} showBrandColumn={false} />
+      </div>
+
+      <div style="margin-top: 1.75rem;">
+        <DisclosureNotice />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .brand-facts {
+    background: var(--bg-muted);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .kv-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .kv-list div {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 0.5rem;
+  }
+
+  .kv-list dt {
+    font-weight: 700;
+  }
+
+  .kv-list dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 860px) {
+    .brand-hero {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ComparisonTable from '../../components/comparisons/ComparisonTable.astro';
+import { BRANDS } from '../../data/brands';
+
+export function getStaticPaths() {
+  const matchups = [
+    {
+      slug: 'edgenova-vs-speedworld',
+      title: '边缘节点 对比 速界',
+      desc: '边缘节点与速界的基本档案、客户端兼容性与官网实时套餐核验入口对比。',
+      ids: ['edgenova', 'speedworld'],
+      conclusion:
+        '两家均已接入官方推广注册入口，建议结合本站统一价格数据库核对最新月付档位后按月小额试用。',
+    },
+    {
+      slug: 'kuaili-vs-kosing',
+      title: '快狸 对比 可信云',
+      desc: '快狸与可信云的基础参数、风险提示与核心维度横向对比。',
+      ids: ['kuaili', 'kosing'],
+      conclusion:
+        '两家均支持主流 Clash Verge Rev、Mihomo、Shadowrocket 与 v2rayN 客户端，建议坚持月付原则并在官网核对流量倍率后选择。',
+    },
+    {
+      slug: 'shunyun-vs-gntvip',
+      title: '瞬云 对比 光年梯',
+      desc: '瞬云与光年梯的品牌档案与月付试用核对。',
+      ids: ['shunyun', 'gntvip'],
+      conclusion:
+        '两家均已纳入 GaoSuVPN 品牌库并配置直达推广入口；实际线路（IEPL/中转）与晚高峰表现待后续实测补充。',
+    },
+  ];
+  return matchups.map((m) => ({
+    params: { slug: m.slug },
+    props: {
+      ...m,
+      pairBrands: BRANDS.filter((b) => m.ids.includes(b.brand_id)),
+    },
+  }));
+}
+
+const { title, desc, conclusion, pairBrands } = Astro.props;
+---
+
+<BaseLayout title={title} description={desc}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '品牌对比', href: '/compare/' }, { label: title }]} />
+      <h1>{title}</h1>
+      <div class="answer-first">
+        <div class="answer-first-label">对比选型说明</div>
+        <p style="margin: 0;">{conclusion}</p>
+      </div>
+      <ComparisonTable brands={pairBrands} />
+    </div>
+  </section>
+</BaseLayout>

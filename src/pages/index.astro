@@ -1,0 +1,561 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from '../components/brands/BrandCard.astro';
+import PricingGrid from '../components/pricing/PricingGrid.astro';
+import CouponGrid from '../components/pricing/CouponGrid.astro';
+import ComparisonTable from '../components/comparisons/ComparisonTable.astro';
+import NetworkDiagram from '../components/widgets/NetworkDiagram.astro';
+import FAQSection from '../components/widgets/FAQSection.astro';
+import DisclosureNotice from '../components/widgets/DisclosureNotice.astro';
+import StatisticsCard from '../components/cards/StatisticsCard.astro';
+import ArticleCard from '../components/cards/ArticleCard.astro';
+import { BRANDS } from '../data/brands';
+import { PRICING_PLANS } from '../data/pricing/plans';
+import { REVIEWS } from '../data/reviews';
+import { CLIENTS } from '../data/clients';
+import { NETWORK_TOPICS } from '../data/network';
+import { WIKI_TERMS } from '../data/wiki';
+import { GLOBAL_FAQS } from '../data/faq';
+
+const allArticles = await getCollection('articles');
+const latestArticles = [...allArticles]
+  .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt))
+  .slice(0, 6);
+
+const topBrandFeaturedIds = new Set([
+  'edgenova-t1', 'edgenova-t2', 'edgenova-t3',
+  'jlyvip-t1', 'jlyvip-t5', 'jlyvip-t6',
+  'gntvip-t1', 'gntvip-t5',
+  'speedworld-t1', 'kuaili-t1', 'kosing-t1',
+]);
+const featuredPlans = PRICING_PLANS.filter((p) => topBrandFeaturedIds.has(p.plan_id));
+const comparisonBrands = BRANDS.slice(0, 4);
+
+const keywordTopics = [
+  { label: '机场推荐', href: '/vpn-recommend/' },
+  { label: '高速机场', href: '/ranking/high-speed/' },
+  { label: '稳定机场', href: '/ranking/stability/' },
+  { label: '便宜机场', href: '/ranking/value/' },
+  { label: '好用机场', href: '/vpn-recommend/beginner-guide/' },
+  { label: '性价比机场', href: '/ranking/value/' },
+  { label: 'VPN 推荐', href: '/vpn-recommend/vpn-recommend-guide/' },
+  { label: '机场排行榜', href: '/ranking/' },
+  { label: '机场评测', href: '/reviews/' },
+  { label: '机场价格对比', href: '/pricing/' },
+  { label: 'IEPL 专线机场', href: '/ranking/iepl-iplc/' },
+  { label: '机场月付套餐', href: '/vpn-recommend/monthly-vpn/' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: GLOBAL_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="2026 VPN 推荐与机场推荐排行榜 - 高速、稳定、便宜好用机场评测 | GaoSuVPN"
+  description="GaoSuVPN 提供 2026 年 VPN 推荐、机场推荐与排行榜，整理高速机场、稳定机场、便宜机场及性价比机场资料，涵盖品牌评测、套餐价格对比、IEPL/IPLC 线路解析、客户端教程与 AI 网络使用指南，帮助用户选择适合自己的服务。"
+  schemas={[faqSchema]}
+>
+  <!-- 01 & 02: 清爽编辑风主视觉 Hero + 品牌定位 -->
+  <section class="section hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="section-eyebrow">GAOSUVPN.ORG · 独立第三方网络评测与导航</span>
+        <h1>2026 VPN 推荐与机场推荐排行榜：高速稳定、便宜好用机场评测</h1>
+        <p class="hero-lead">
+          GaoSuVPN（高速 VPN）专注于第三方 VPN 与机场服务推荐，整理高速、稳定、便宜及高性价比机场资料，提供品牌档案、套餐价格对比、线路技术分析、独立评测与多平台客户端教程，帮助用户了解不同服务的特点、适用场景与选择依据。
+        </p>
+        <div class="hero-cta">
+          <a href="/ranking/" class="btn btn-primary">2026 机场推荐排行榜</a>
+          <a href="/reviews/" class="btn btn-outline">高速稳定机场评测</a>
+          <a href="/ranking/value/" class="btn btn-outline">便宜机场与性价比推荐</a>
+          <a href="/compare/" class="btn btn-outline">VPN 品牌对比</a>
+          <a href="/vpn-recommend/vpn-recommend-guide/" class="btn btn-outline">机场选购指南</a>
+        </div>
+        <p class="hero-note">
+          核心原则：坚持月付防跑路 · 区分商业推广与客观评测 · 资料核验与来源可追溯
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <StatisticsCard value={`${BRANDS.length} 家`} label="结构化品牌档案" detail="含官方入口、真实图标与风险提示" />
+        <StatisticsCard value="5 级" label="A–E 评测证据体系" detail="区分官方、第三方、实测与编辑分析" />
+        <StatisticsCard value={`${CLIENTS.length} 款`} label="客户端百科全覆盖" detail="Clash Verge Rev / Shadowrocket / sing-box" />
+        <StatisticsCard value={`${WIKI_TERMS.length} 词条`} label="协议与网络百科" detail="IEPL / VLESS / Reality / DNS / 倍率" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词专题快捷导航条 -->
+  <section class="keyword-strip" aria-label="热门搜索专题快速入口">
+    <div class="container keyword-strip-inner">
+      <span class="kw-label">热门专题：</span>
+      <div class="kw-pills">
+        {keywordTopics.map((item) => (
+          <a href={item.href} class="kw-pill">{item.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 & 04: VPN 推荐入口 + 机场推荐专题 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">03–04 · 场景化选购入口</span>
+          <h2 class="section-title">VPN 推荐与机场专题导航</h2>
+          <p class="section-desc">按预算周期、线路稳定性、设备平台与 AI/流媒体场景直达对应决策指南。</p>
+        </div>
+        <a href="/vpn-recommend/" class="btn btn-outline">进入 VPN 推荐总览 →</a>
+      </div>
+      <div class="grid-4">
+        <a href="/vpn-recommend/fast-vpn/" class="card topic-link">
+          <span class="badge badge-primary">高速专线</span>
+          <h3>高速 VPN 与 IEPL 专线推荐</h3>
+          <p>面向 4K/8K 视频与高并发下载，解析物理专线与带宽冗余要求。</p>
+        </a>
+        <a href="/vpn-recommend/monthly-vpn/" class="card topic-link">
+          <span class="badge badge-verified">防跑路首选</span>
+          <h3>月付 VPN 与避坑守则</h3>
+          <p>拒绝大额年付冲动消费，建立主力 + 备用的低风险订阅组合。</p>
+        </a>
+        <a href="/vpn-recommend/ai-vpn/" class="card topic-link">
+          <span class="badge badge-primary">AI 刚需</span>
+          <h3>ChatGPT / Claude / Codex 专用推荐</h3>
+          <p>避开香港地区阻断，匹配美/日/新纯净 IP 与 TUN 终端代理。</p>
+        </a>
+        <a href="/vpn-recommend/beginner-guide/" class="card topic-link">
+          <span class="badge badge-pending">新手必看</span>
+          <h3>新手 VPN 与机场选择指南</h3>
+          <p>理清传统 VPN 与机场订阅的差异，4 步完成首次安全选购。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 & 06: 热门排行榜 + 多品牌推荐展示 -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">05–06 · 品牌档案与梯队榜单</span>
+          <h2 class="section-title">2026 热门机场品牌库（13 家）</h2>
+          <p class="section-desc">
+            汇总已收录品牌的公开线路、参考价格与官方直达入口，未核验字段均明确标注，绝不虚构测速数字。
+          </p>
+        </div>
+        <div class="header-links">
+          <a href="/ranking/" class="btn btn-primary">查看横排排行榜</a>
+          <a href="/brands/" class="btn btn-outline">全部品牌档案</a>
+        </div>
+      </div>
+      <div class="grid-3">
+        {BRANDS.slice(0, 6).map((brand) => <BrandCard brand={brand} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 & 08: 热门品牌评测 + 品牌对比入口 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">07–08 · 证据评测与横向对比</span>
+          <h2 class="section-title">深度评测报告与多品牌核心参数对比</h2>
+          <p class="section-desc">每份评测均披露测试环境、证据分级与局限性，支持同屏横向对比。</p>
+        </div>
+        <div class="header-links">
+          <a href="/reviews/" class="btn btn-outline">全部深度评测 →</a>
+          <a href="/compare/" class="btn btn-outline">进入品牌对比中心 →</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {
+          REVIEWS.slice(0, 3).map((rev) => (
+            <article class="card reveal">
+              <span class="badge badge-primary">证据档案 · {rev.updated_at}</span>
+              <h3 class="rev-title"><a href={`/reviews/${rev.review_slug}/`}>{rev.title}</a></h3>
+              <p class="rev-summary">{rev.summary}</p>
+              <a href={`/reviews/${rev.review_slug}/`} class="rev-link">查看评测与局限说明 →</a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <ComparisonTable brands={comparisonBrands} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 09: 价格套餐导航 -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">09 · 全站统一价格数据源</span>
+          <h2 class="section-title">各品牌参考起步套餐对比（月付 → 年付 → 一次性）</h2>
+          <p class="section-desc">
+            统一由价格数据库渲染，禁止隐藏档位与任何“智能推荐”误导；未单独设定的周期以「—」标注。
+          </p>
+        </div>
+        <a href="/pricing/" class="btn btn-primary">查看完整套餐数据库 →</a>
+      </div>
+      <PricingGrid plans={featuredPlans} />
+    </div>
+  </section>
+
+  <!-- 09B: 全站品牌官方优惠码独立板块 -->
+  <section id="coupons" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">COUPONS · 全站优惠码专享区</span>
+          <h2 class="section-title">全站品牌官方优惠码汇总（点击一键复制）</h2>
+          <p class="section-desc">
+            下单结算时在官网输入对应优惠码即可享受立减折扣，建议配合月付套餐测试后再决定是否长期续费。
+          </p>
+        </div>
+        <a href="/pricing/#coupons" class="btn btn-outline">查看全部优惠码与套餐 →</a>
+      </div>
+      <CouponGrid brands={BRANDS} />
+    </div>
+  </section>
+
+  <!-- 10: 网络线路技术专题 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">10 · 底层传输与路由实验室</span>
+          <h2 class="section-title">全球线路技术：IEPL / IPLC / BGP / CN2 与晚高峰机制</h2>
+          <p class="section-desc">读懂传输路径与节点倍率，才能避开“白天千兆、晚上卡顿”的假专线陷阱。</p>
+        </div>
+        <a href="/network/" class="btn btn-outline">进入线路技术中心 →</a>
+      </div>
+
+      <NetworkDiagram />
+
+      <div class="grid-4" style="margin-top: 1.5rem;">
+        {
+          NETWORK_TOPICS.slice(0, 4).map((topic) => (
+            <a href={`/network/${topic.slug}/`} class="card">
+              <span class="badge badge-primary">{topic.osi_layer.split('（')[0]}</span>
+              <h3 style="margin: 0.5rem 0 0.35rem; font-size: 1.02rem; color: var(--text-primary);">{topic.name}</h3>
+              <p style="color: var(--text-secondary); font-size: 0.84rem; margin: 0;">
+                参考延迟：{topic.latency_range}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 & 12: AI 网络应用专题 + 流媒体专题 -->
+  <section class="section section-muted">
+    <div class="container grid-2">
+      <div class="card">
+        <span class="section-eyebrow">11 · AI 网络应用专题</span>
+        <h2 style="margin: 0.2rem 0 0.6rem; font-size: 1.3rem;">ChatGPT / Claude / Gemini / Codex 连接方案</h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          覆盖地区限制（避开香港）、Cloudflare Error 1020 风控、浏览器 WebRTC 泄漏防护，以及 Claude Code / Codex CLI 终端环境变量与 TUN 模式配置。
+        </p>
+        <div class="pill-links">
+          <a href="/ai-network/chatgpt/">ChatGPT 排障</a>
+          <a href="/ai-network/claude/">Claude 连接</a>
+          <a href="/ai-network/gemini/">Gemini 地区匹配</a>
+          <a href="/ai-network/codex-cli/">Codex 终端代理</a>
+        </div>
+        <a href="/ai-network/" class="btn btn-outline" style="margin-top: 1rem;">进入 AI 网络专题 →</a>
+      </div>
+
+      <div class="card">
+        <span class="section-eyebrow">12 · 流媒体兼容性专题</span>
+        <h2 style="margin: 0.2rem 0 0.6rem; font-size: 1.3rem;">Netflix / Disney+ / YouTube 4K 解锁与缓冲排查</h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          深入解析原生 IP、家宽 IP 与广播 IP 的区别，说明仅显示 Netflix 自制剧的原因，以及晚高峰 4K 缓冲与 QUIC/UDP 限速排查方法。
+        </p>
+        <div class="pill-links">
+          <a href="/streaming/netflix/">Netflix 解锁</a>
+          <a href="/streaming/disney-plus/">Disney+ 地区库</a>
+          <a href="/streaming/youtube/">YouTube 4K 缓冲</a>
+          <a href="/streaming/native-ip/">原生家宽 IP</a>
+        </div>
+        <a href="/streaming/" class="btn btn-outline" style="margin-top: 1rem;">进入流媒体专题 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13–16: 客户端百科 + 新手教程 + 网络诊断 + 知识百科 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">13–16 · 工具、实操、排障与百科</span>
+          <h2 class="section-title">全平台客户端、新手教程、故障诊断与技术百科</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="badge badge-primary">13 · 客户端百科</span>
+          <h3 style="margin: 0.55rem 0 0.4rem;">11 款主流代理客户端</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">
+            Clash Verge Rev、Mihomo、FlClash、Shadowrocket、Stash、Surge、sing-box、v2rayN、NekoRay、Hiddify 完整档案。
+          </p>
+          <a href="/clients/" class="btn btn-outline" style="margin-top: 0.5rem;">浏览客户端百科 →</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-verified">14 · 新手教程</span>
+          <h3 style="margin: 0.55rem 0 0.4rem;">从零导入订阅与分流</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">
+            解释机场与 VPN 差异、Windows/macOS/iOS/Android/路由器配置流程及 Rule 模式讲解。
+          </p>
+          <a href="/tutorials/" class="btn btn-outline" style="margin-top: 0.5rem;">查看新手教程 →</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-risk">15 · 网络诊断</span>
+          <h3 style="margin: 0.55rem 0 0.4rem;">连接失败与超时排障</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">
+            覆盖节点 Timeout、订阅更新失败、DNS 异常、IP 显示错乱与晚高峰降速定位。
+          </p>
+          <a href="/diagnostics/" class="btn btn-outline" style="margin-top: 0.5rem;">打开诊断中心 →</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-primary">16 · 知识百科</span>
+          <h3 style="margin: 0.55rem 0 0.4rem;">18 项核心术语词典</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary);">
+            Shadowsocks、Trojan、VLESS、VMess、TCP/UDP、TLS、DNS、带宽与流量倍率权威定义。
+          </p>
+          <a href="/wiki/" class="btn btn-outline" style="margin-top: 0.5rem;">查阅知识百科 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17: 最新深度文章 -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">17 · 内容矩阵与更新动态</span>
+          <h2 class="section-title">最新深度指南与排障文章</h2>
+        </div>
+        <a href="/news/" class="btn btn-outline">查看行业资讯与更新日志 →</a>
+      </div>
+      <div class="grid-3">
+        {
+          latestArticles.map((art) => (
+            <ArticleCard
+              href={`/${art.data.section}/${art.slug}/`}
+              title={art.data.title}
+              description={art.data.description}
+              category={art.data.category}
+              updatedAt={art.data.updatedAt}
+              readingTime={art.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 18–20: 常见问题 + 商业推广入口与免责声明 -->
+  <section class="section">
+    <div class="container grid-2">
+      <FAQSection faqs={GLOBAL_FAQS} />
+
+      <div class="card" style="align-self: start;">
+        <span class="section-eyebrow">19–20 · 商业透明与评测声明</span>
+        <h2 style="margin: 0.25rem 0 0.7rem; font-size: 1.3rem;">商业推广入口管理与品牌免责声明</h2>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75;">
+          GaoSuVPN（gaosuvpn.org）致力于构建可长期核验的中文代理网络知识库。网站所有推广链接统一由推广配置管理，外链严格标注
+          <code>rel="nofollow sponsored noopener"</code>，未配置推广链接的品牌绝不生成虚假购买入口。
+        </p>
+        <DisclosureNotice variant="light" />
+        <div class="header-links" style="margin-top: 1rem;">
+          <a href="/about/" class="btn btn-outline">关于 GaoSuVPN</a>
+          <a href="/disclosure/" class="btn btn-outline">商业推广披露全文</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: 3.25rem 0;
+    background: var(--bg-hero);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    margin: 0.3rem 0 0.75rem;
+    font-size: clamp(1.42rem, 2.55vw, 2.15rem);
+    line-height: 1.28;
+    color: var(--text-primary);
+  }
+
+  .keyword-strip {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 0;
+  }
+
+  .keyword-strip-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .kw-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .kw-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .kw-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+
+  .kw-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+  }
+
+  .hero-lead {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin: 0 0 1.25rem;
+    max-width: 58ch;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-note {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .topic-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: inherit;
+  }
+
+  .topic-link h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.04rem;
+    color: var(--text-primary);
+  }
+
+  .topic-link p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .rev-title {
+    margin: 0.5rem 0 0.4rem;
+    font-size: 1.04rem;
+    line-height: 1.4;
+  }
+
+  .rev-summary {
+    margin: 0 0 0.7rem;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .rev-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .pill-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+  }
+
+  .pill-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pill-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

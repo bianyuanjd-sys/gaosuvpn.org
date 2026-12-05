@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import TableOfContents, { type TocItem } from './TableOfContents.astro';
+import { BRANDS } from '../../data/brands';
+
+interface Props {
+  tocItems: TocItem[];
+  tocTitle?: string;
+  currentSlug?: string;
+  currentSection?: string;
+  showBrandPortal?: boolean;
+}
+
+const {
+  tocItems,
+  tocTitle = '文章目录',
+  currentSlug = '',
+  currentSection = '',
+  showBrandPortal = false,
+} = Astro.props;
+
+const allArticles = await getCollection('articles');
+
+const hotArticles = allArticles
+  .filter((a) => a.slug !== currentSlug)
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .slice(0, 5);
+
+const relatedArticles = allArticles
+  .filter((a) => a.slug !== currentSlug && (a.data.section === currentSection || a.data.featured))
+  .slice(0, 4);
+
+const topBrands = BRANDS.slice(0, 3);
+---
+
+<aside class="article-sidebar" aria-label="文章目录与相关推荐">
+  <div class="sidebar-scroll">
+    <TableOfContents items={tocItems} title={tocTitle} />
+
+    {relatedArticles.length > 0 && (
+      <div class="card sidebar-card">
+        <div class="sidebar-card-title">相关文章</div>
+        <ul class="sidebar-link-list">
+          {relatedArticles.map((art) => (
+            <li>
+              <a href={`/${art.data.section}/${art.slug}/`}>
+                <span class="sb-cat">{art.data.category}</span>
+                <span>{art.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {hotArticles.length > 0 && (
+      <div class="card sidebar-card">
+        <div class="sidebar-card-title">热门文章</div>
+        <ul class="sidebar-link-list">
+          {hotArticles.map((art) => (
+            <li>
+              <a href={`/${art.data.section}/${art.slug}/`}>{art.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {showBrandPortal && (
+      <div class="card sidebar-card">
+        <div class="sidebar-card-title">主推品牌与排行入口</div>
+        <ul class="sidebar-brand-list">
+          {topBrands.map((b, idx) => (
+            <li>
+              <a href={`/brands/${b.brand_slug}/`} class="sb-brand-row">
+                <img src={b.brand_logo} alt={b.brand_name} width="24" height="24" style="width:24px;height:24px;border-radius:5px;object-fit:cover;flex-shrink:0;" />
+                <span><strong>#{idx + 1}</strong> {b.brand_name}</span>
+                {b.featured_badge && <span class="badge badge-featured" style="margin-left:auto;font-size:0.68rem;">{b.featured_badge}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/ranking/" class="btn btn-outline" style="width:100%;margin-top:0.65rem;font-size:0.8rem;">查看完整排行榜 →</a>
+      </div>
+    )}
+  </div>
+</aside>
+
+<style>
+  .article-sidebar {
+    min-width: 0;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .sidebar-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-height: calc(100vh - var(--header-height) - 2rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .sidebar-card {
+    padding: 1rem 1.1rem;
+  }
+
+  .sidebar-card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .sidebar-link-list,
+  .sidebar-brand-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .sidebar-link-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .sidebar-link-list a:hover {
+    color: var(--accent-hover);
+  }
+
+  .sb-cat {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-hover);
+  }
+
+  .sb-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.83rem;
+    color: var(--text-primary);
+  }
+
+  .sb-brand-row:hover {
+    color: var(--accent-hover);
+  }
+
+  @media (max-width: 1024px) {
+    .article-sidebar {
+      position: static;
+    }
+    .sidebar-scroll {
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+</style>

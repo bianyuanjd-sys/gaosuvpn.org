@@ -1,0 +1,9 @@
+article_title,article_url,category,primary_keyword,secondary_keywords,current_quality,target_quality,missing_sections,faq_target,sidebar_status,seo_status,geo_status,schema_status,internal_link_status,priority,progress,last_updated
+2026 VPN 与机场选购完整指南,/vpn-recommend/vpn-recommend-guide/,支柱指南,VPN 推荐,机场推荐;新手 VPN 选择指南;VPN 哪个好用,C,A,底层原理;对比表;预算场景;误区;15+FAQ;内链,15,待升级(缺热门/相关/入口),已配置,待强化实体与可引用结论,Article+FAQPage待补Breadcrumb,待扩充,P0,第一批执行中,2026-12-05
+ChatGPT / Claude / Gemini / Codex 网络连接异常与排障完整指南,/ai-network/chatgpt-claude-network-fix/,AI 网络专题,ChatGPT 网络连接,Claude 网络连接;Gemini 网络问题;Codex 网络连接,C,A,风控机制;报错矩阵表;CLI/IDE配置;10+FAQ,10,待升级,已配置,待强化,Article+FAQPage,待扩充,P0,待执行,2026-12-05
+新手从零导入机场订阅与全平台客户端配置教程,/tutorials/clash-subscription-import-guide/,新手教程,Clash 订阅导入,Windows教程;macOS教程;iOS教程;Android教程,C,A,全平台对比;模式对比表;TUN原理;8+FAQ,8,待升级,已配置,待强化,Article+FAQPage,待扩充,P0,待执行,2026-12-05
+VPN 连接失败、节点超时、DNS 异常与晚高峰降速诊断中心,/diagnostics/diagnostics-master-checklist/,网络诊断,VPN 连接失败怎么办,VPN 节点超时;DNS 异常怎么办;VPN 速度慢怎么办,D,A,五层排查模型;报错对照表;验证步骤;10+FAQ,10,待升级,已配置,待强化,Article+FAQPage,待扩充,P0,待执行,2026-12-05
+Netflix / Disney+ / YouTube 流媒体解锁与 4K 缓冲优化指南,/streaming/netflix-disney-streaming-guide/,流媒体专题,Netflix VPN,Netflix 无法播放;Disney+ 地区限制;YouTube 播放缓冲,D,A,IP类型对比表;码率标准;QUIC/DNS排障;8+FAQ,8,待升级,已配置,待强化,Article+FAQPage,待扩充,P1,待执行,2026-12-05
+月付 VPN 与防跑路指南,/vpn-recommend/monthly-vpn-anti-scam/,选购避坑,月付 VPN,机场月付;机场跑路怎么办;便宜 VPN,D,A,风险对比表;前兆识别;主备双订阅实操;8+FAQ,8,待升级,已配置,待强化,Article+FAQPage,待扩充,P1,待执行,2026-12-05
+专题集群 21 页 (VPN推荐/AI/流媒体/教程/诊断),/vpn-recommend/; /ai-network/; /streaming/; /tutorials/; /diagnostics/,专题集群,场景化长尾词,各专题二级关键词,C,A,原理延展;常见误区;专属FAQ;统一侧边栏,5,待升级,已配置,待强化,Article+BreadcrumbList,待扩充,P1,待执行,2026-12-05
+线路技术 10 页 & 客户端 11 页 & 百科 18 页,/network/; /clients/; /wiki/,技术与客户端百科,IEPL;Clash Verge Rev;VLESS,各词条关联词,B-C,A,统一侧边栏;热门/相关推荐;Schema完善,5,待升级,已配置,待强化,BreadcrumbList+FAQPage,待扩充,P2,待执行,2026-12-05

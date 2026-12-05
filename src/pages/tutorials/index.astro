@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+const topics = getTopicsBySection('tutorials');
+const articles = (await getCollection('articles')).filter((a) => a.data.section === 'tutorials');
+---
+
+<BaseLayout
+  title="VPN 与机场新手教程中心 — 订阅导入与全平台配置"
+  description="从零科普什么是机场、VPN 与机场的区别、如何判断套餐性价比以及 Windows/macOS/iOS/Android 客户端配置教程。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '教程' }]} />
+      <h1>新手教程中心</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        从基本概念到订阅导入与规则模式切换，帮助零基础用户快速完成全平台配置。
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        {
+          topics.map((t) => (
+            <a href={`/tutorials/${t.slug}/`} class="card">
+              <span class="badge badge-verified">入门教程</span>
+              <h2 style="font-size: 1.08rem; margin: 0.45rem 0 0.35rem;">{t.title}</h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">{t.description}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>完整实操指南</h2>
+      <div class="grid-2" style="margin-top: 1rem;">
+        {
+          articles.map((a) => (
+            <ArticleCard
+              href={`/tutorials/${a.slug}/`}
+              title={a.data.title}
+              description={a.data.description}
+              category={a.data.category}
+              updatedAt={a.data.updatedAt}
+              readingTime={a.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,128 @@
+keyword,keyword_type,search_intent,target_audience,target_url,priority,competition,search_volume,volume_source,search_evidence,content_angle,parent_topic,related_keywords,status,last_checked
+高速 VPN,品牌词,导航/品牌查询,全站用户,/,P0,待核验,待核验,Google/Bing 中文 SERP 观察,品牌词独立定位与第三方评测区分,GaoSuVPN 品牌首页与核心导航,品牌导航,GaoSuVPN;gaosuvpn.org;高速 VPN 推荐,已规划,2026-12-05
+GaoSuVPN,品牌词,导航/品牌查询,全站用户,/,P0,待核验,待核验,Google/Bing 中文 SERP 观察,品牌直达词,品牌定位与评测方法论介绍,品牌导航,高速 VPN;gaosuvpn,已规划,2026-12-05
+gaosuvpn.org,品牌词,导航/品牌查询,回访用户,/,P0,待核验,待核验,Google/Bing 中文 SERP 观察,域名直达词,官方域名与防伪声明,品牌导航,GaoSuVPN;高速 VPN,已规划,2026-12-05
+高速 VPN 推荐,品牌+核心词,商业/评测对比,VPN 新手与进阶用户,/vpn-recommend/fast-vpn/,P0,高,待核验,Google/Bing 中文 SERP 观察,SERP 首页多为合集榜单与机场推荐,高速线路定义+IEPL/IPLC实测依据推荐,VPN 推荐,高速机场;VPN 推荐;稳定 VPN,已规划,2026-12-05
+VPN 推荐,核心流量词,商业调研/选购,VPN 新手与换服务商用户,/vpn-recommend/,P0,高,待核验,Google 中文 SERP 观察,传统直连 VPN 与机场并存，用户痛点在大陆可用性,场景化分类推荐+透明依据+月付避坑,VPN 推荐,机场推荐;VPN 哪个好用;稳定 VPN,已规划,2026-12-05
+VPN 排行榜,核心流量词,商业对比/榜单,需要横向比较的用户,/ranking/,P0,高,待核验,Google/Bing 中文 SERP 观察,榜单页主导，普遍缺乏测试方法披露,2026 透明评分维度排行榜,机场排行,机场排行榜;VPN 推荐,已规划,2026-12-05
+VPN 哪个好用,核心流量词,商业调研/问答,新手用户,/vpn-recommend/beginner-guide/,P0,高,待核验,Google/Bing 中文 SERP 观察,问答与评测贴为主，关注稳定与价格,Answer-First 选购决策树,VPN 推荐,VPN 推荐;机场哪个好,已规划,2026-12-05
+机场推荐,核心流量词,商业调研/选购,代理与机场用户,/vpn-recommend/airport-recommend/,P0,高,待核验,Google/Bing 中文 SERP 观察,GitHub/博客榜单密集，强调月付防跑路,按线路与预算分层的机场推荐体系,VPN 推荐,高速机场;稳定机场;性价比机场,已规划,2026-12-05
+机场哪个好,核心流量词,商业对比,机场新手,/ranking/,P0,高,待核验,Google/Bing 中文 SERP 观察,用户关注晚高峰稳定性与解锁能力,评分维度的机场对比指南,机场排行,机场推荐;机场排行榜,已规划,2026-12-05
+机场导航,核心流量词,导航/资源聚合,多品牌对比用户,/brands/,P0,中,待核验,Google/Bing 中文 SERP 观察,品牌索引与官网防迷路需求,结构化品牌档案库与核验状态,品牌库,VPN 导航;机场推荐,已规划,2026-12-05
+机场代理,核心流量词,信息/商业混合,代理概念入门用户,/tutorials/what-is-airport/,P1,中,待核验,Google 中文 SERP 观察,解释机场与传统 VPN 架构差异,机场代理原理与客户端配合教程,新手教程,机场是什么;Shadowsocks;Clash,已规划,2026-12-05
+高速机场,核心流量词,商业调研,高带宽/4K/下载用户,/ranking/high-speed/,P0,高,待核验,Google/Bing 中文 SERP 观察,强调 IEPL/IPLC 专线与晚高峰带宽,专线架构与高带宽机场排行,机场排行,高速 VPN 推荐;IEPL 专线,已规划,2026-12-05
+稳定机场,核心流量词,商业调研,办公/开发者/长期用户,/ranking/stability/,P0,高,待核验,Google/Bing 中文 SERP 观察,强调多机房热备与抗封锁协议,稳定性指标与热备专线排行,机场排行,稳定 VPN 推荐;晚高峰体验,已规划,2026-12-05
+性价比机场,核心流量词,商业调研,日常追剧与预算敏感用户,/ranking/value/,P0,高,待核验,Google/Bing 中文 SERP 观察,¥15-25/月区间中转+专线混合为主,单 GB 成本与线路质量平衡分析,机场排行,性价比 VPN;便宜机场,已规划,2026-12-05
+便宜机场,核心流量词,商业调研,学生党/备用节点用户,/ranking/value/,P1,高,待核验,Google/Bing 中文 SERP 观察,¥7-15/月入门与按量付费需求,低价套餐风险与备用机场筛选,机场排行,便宜 VPN;按量付费机场,已规划,2026-12-05
+VPN 机场,核心流量词,信息/商业混合,泛需求用户,/tutorials/vpn-vs-airport/,P1,中,待核验,Bing 中文 SERP 观察,新手混淆传统 VPN 与机场订阅,传统 VPN 与机场核心差异对比,新手教程,VPN 与机场的区别;机场推荐,已规划,2026-12-05
+稳定 VPN 推荐,核心流量词,商业调研,办公与 AI 用户,/vpn-recommend/stable-vpn/,P0,高,待核验,Google 中文 SERP 观察,关注不断流、不频繁换节点,稳定性评测维度与推荐清单,VPN 推荐,稳定机场;IEPL 专线,已规划,2026-12-05
+性价比 VPN,价格词,商业调研,预算敏感用户,/vpn-recommend/value-vpn/,P1,高,待核验,Google/Bing 中文 SERP 观察,月费与流量配比比较,多档位性价比横向计算,VPN 推荐,性价比机场;VPN 套餐,已规划,2026-12-05
+便宜 VPN,价格词,商业调研,学生/轻度用户,/vpn-recommend/budget-vpn/,P1,高,待核验,Google/Bing 中文 SERP 观察,低价陷阱与防跑路提示,低预算方案与按量包对比,VPN 推荐,便宜机场;月付 VPN,已规划,2026-12-05
+月付 VPN,价格词,商业调研,防跑路谨慎用户,/vpn-recommend/monthly-vpn/,P0,中,待核验,Google 中文 SERP 观察,2026 年月付已成为避坑主流共识,坚持月付原则与月付品牌清单,VPN 推荐,机场月付;防跑路指南,已规划,2026-12-05
+年付 VPN,价格词,商业调研,长期稳定需求用户,/vpn-recommend/annual-vpn/,P1,中,待核验,Google 中文 SERP 观察,年付折扣与跑路风险权衡,年付评估标准与历史运营时长核查,VPN 推荐,VPN 价格;月付 VPN,已规划,2026-12-05
+手机 VPN,场景词,商业/教程,iOS/Android 用户,/vpn-recommend/mobile-vpn/,P1,高,待核验,Google/Bing 中文 SERP 观察,关注 Shadowrocket 与安卓客户端搭配,移动端客户端与省电配置方案,VPN 推荐,iOS VPN;安卓 VPN;Shadowrocket,已规划,2026-12-05
+电脑 VPN,场景词,商业/教程,Windows/macOS 用户,/vpn-recommend/desktop-vpn/,P1,高,待核验,Google/Bing 中文 SERP 观察,关注 Clash Verge Rev 与 TUN 模式,桌面端高带宽与分流方案,VPN 推荐,Windows 教程;macOS 教程,已规划,2026-12-05
+多设备 VPN,场景词,商业调研,多终端家庭/个人用户,/vpn-recommend/multi-device-vpn/,P1,中,待核验,Google 中文 SERP 观察,关注在线设备数限制与路由器方案,设备数限制对比与软路由分流,VPN 推荐,路由器配置;设备数量,已规划,2026-12-05
+VPN 价格,价格词,商业调研,比价用户,/pricing/,P0,高,待核验,Google/Bing 中文 SERP 观察,缺少统一透明的套餐对比表,全品牌统一四档套餐对比库,价格套餐,VPN 套餐;机场月付,已规划,2026-12-05
+VPN 套餐,价格词,商业调研,比价用户,/pricing/,P0,中,待核验,Google 中文 SERP 观察,关注流量、设备数与倍率规则,月付/年付/一次性套餐统一展示,价格套餐,VPN 价格;机场流量,已规划,2026-12-05
+机场月付,价格词,商业调研,避坑用户,/ranking/monthly/,P0,中,待核验,Google 中文 SERP 观察,强烈搜索防跑路月付机场,月付机场清单与续费风险控制,机场排行,月付 VPN;便宜机场,已规划,2026-12-05
+机场年付,价格词,商业调研,追求低单价用户,/pricing/,P1,低,待核验,Google 中文 SERP 观察,关注年付折后月均价,年付折扣与风险披露,价格套餐,年付 VPN;VPN 价格,已规划,2026-12-05
+机场流量,价格/技术词,信息查询,流量焦虑用户,/wiki/traffic-multiplier/,P1,中,待核验,Google 中文 SERP 观察,不了解 1x/2x/0.5x 流量倍率计算,月流量估算与倍率扣费机制,知识百科,机场倍率;节点倍率,已规划,2026-12-05
+机场倍率,技术/价格词,信息查询,进阶用户,/network/node-multiplier/,P1,中,待核验,Google 中文 SERP 观察,高倍率专线导致流量消耗快,不同线路倍率原因与省流技巧,线路技术,机场流量;IEPL 专线,已规划,2026-12-05
+IEPL 专线,技术词,信息/商业混合,进阶与商务用户,/network/iepl/,P0,中,待核验,Google/Bing 中文 SERP 观察,关注是否过墙与二层以太网原理,IEPL 技术架构、延迟与假专线辨别,线路技术,IPLC 专线;专线机场,已规划,2026-12-05
+IPLC 专线,技术词,信息/商业混合,进阶用户,/network/iplc/,P0,中,待核验,Google/Bing 中文 SERP 观察,与 IEPL 经常被混用对比,IPLC 物理层专线与 IEPL 差异,线路技术,IEPL 专线;内网专线,已规划,2026-12-05
+BGP 线路,技术词,信息查询,技术爱好者,/network/bgp/,P1,中,待核验,Bing 中文 SERP 观察,关注多线接入与三网优化,BGP 智能选路与入口冗余原理,线路技术,CN2 线路;中转线路,已规划,2026-12-05
+CN2 线路,技术词,信息查询,直连/优化线路用户,/network/cn2/,P1,中,待核验,Google/Bing 中文 SERP 观察,区分 CN2 GT 与 CN2 GIA,CN2 GIA 特点与机场中转对比,线路技术,BGP 线路;直连线路,已规划,2026-12-05
+中转线路,技术词,信息查询,性价比机场用户,/network/transit/,P1,中,待核验,Google 中文 SERP 观察,国内入口转发海外落地原理,中转架构优缺点与晚高峰表现,线路技术,直连线路;BGP 线路,已规划,2026-12-05
+直连线路,技术词,信息查询,自建与低价机场用户,/network/direct/,P1,中,待核验,Google 中文 SERP 观察,163 骨干网直连丢包问题,直连与中转/专线实测差异,线路技术,中转线路;网络丢包,已规划,2026-12-05
+Shadowsocks,技术词,百科/协议,技术入门用户,/wiki/shadowsocks/,P1,中,待核验,Google/Bing 中文 SERP 观察,SS/AEAD 加密与专线配合,Shadowsocks 协议定位与安全性,知识百科,Trojan;VLESS;VMess,已规划,2026-12-05
+Trojan,技术词,百科/协议,技术用户,/wiki/trojan/,P1,中,待核验,Google 中文 SERP 观察,TLS 伪装特征与抗识别能力,Trojan 协议原理与端口复用,知识百科,Shadowsocks;VLESS;TLS,已规划,2026-12-05
+VLESS,技术词,百科/协议,进阶用户,/wiki/vless/,P0,中,待核验,Google 中文 SERP 观察,VLESS + Reality 成为 2026 主流,VLESS 轻量无冗余加密与 Reality 特性,知识百科,VMess;Trojan;sing-box,已规划,2026-12-05
+VMess,技术词,百科/协议,进阶用户,/wiki/vmess/,P2,低,待核验,Google 中文 SERP 观察,V2Ray 传统协议，依赖系统时间同步,VMess 与 VLESS 演进对比,知识百科,VLESS;v2rayN,已规划,2026-12-05
+VPN 延迟,技术/诊断词,信息/排障,游戏与实时交互用户,/network/latency-packet-loss/,P1,中,待核验,Google 中文 SERP 观察,混淆本地 ping 与真连接延迟,延迟测量方法与物理距离下限,线路技术,VPN 丢包;节点超时,已规划,2026-12-05
+VPN 丢包,技术/诊断词,信息/排障,网络卡顿用户,/diagnostics/packet-loss/,P1,中,待核验,Bing 中文 SERP 观察,丢包导致网页转圈与视频卡顿,丢包检测与 UDP/TCP 传输排查,网络诊断,VPN 延迟;晚高峰速度下降,已规划,2026-12-05
+VPN 速度,技术词,信息/商业,带宽需求用户,/network/bandwidth/,P1,中,待核验,Google 中文 SERP 观察,关注 4K/8K 所需带宽与单线程限制,影响下载上传速度的五大瓶颈,线路技术,高速 VPN 推荐;晚高峰体验,已规划,2026-12-05
+Clash Verge Rev 教程,客户端词,教程/实操,Windows/macOS 用户,/clients/clash-verge-rev/,P0,高,待核验,Google/Bing 中文 SERP 观察,2026 桌面端第一主流 Clash 客户端,安装、订阅导入、TUN 模式与分流全指南,客户端,Mihomo;Clash 订阅导入,已规划,2026-12-05
+Mihomo 教程,客户端词,教程/技术,进阶桌面与软路由用户,/clients/mihomo/,P0,中,待核验,Google 中文 SERP 观察,Clash Meta 更名后的内核配置,Mihomo 内核特性与客户端生态,客户端,Clash Verge Rev;Clash Meta,已规划,2026-12-05
+Clash Meta,客户端词,百科/教程,老用户迁移,/clients/clash-meta/,P1,中,待核验,Google 中文 SERP 观察,搜索 Clash Meta 了解其更名 Mihomo,Clash Meta 历史与 Mihomo 继承关系,客户端,Mihomo;FlClash,已规划,2026-12-05
+FlClash 教程,客户端词,教程/实操,跨平台 Flutter 客户端用户,/clients/flclash/,P1,中,待核验,Google 中文 SERP 观察,基于 Mihomo 的现代跨平台 UI,FlClash 安装与移动端桌面端同步,客户端,Clash Verge Rev;Mihomo,已规划,2026-12-05
+Shadowrocket 教程,客户端词,教程/实操,iOS 用户,/clients/shadowrocket/,P0,高,待核验,Google/Bing 中文 SERP 观察,苹果手机最常用付费代理工具,小火箭订阅导入、规则分流与节点测速,客户端,Stash;Surge;手机 VPN,已规划,2026-12-05
+Stash 教程,客户端词,教程/实操,iOS/macOS 用户,/clients/stash/,P1,中,待核验,Google 中文 SERP 观察,苹果生态 Clash 规则兼容客户端,Stash 配置与与 Shadowrocket 差异,客户端,Shadowrocket;Surge,已规划,2026-12-05
+Surge 教程,客户端词,教程/进阶,Apple 高阶用户,/clients/surge/,P1,中,待核验,Google 中文 SERP 观察,高端网络调试与规则引擎,Surge 核心能力与适用人群评估,客户端,Stash;Shadowrocket,已规划,2026-12-05
+sing-box 教程,客户端词,教程/进阶,全平台技术用户,/clients/sing-box/,P0,中,待核验,Google 中文 SERP 观察,新一代通用代理内核，支持 Hysteria2/Reality,sing-box 生态客户端与 JSON 配置要点,客户端,Hiddify;NekoRay;VLESS,已规划,2026-12-05
+v2rayN 教程,客户端词,教程/实操,Windows/Android 用户,/clients/v2rayn/,P0,高,待核验,Google/Bing 中文 SERP 观察,老牌开源客户端，支持 Xray/sing-box 内核,v2rayN 下载、订阅更新与路由设置,客户端,NekoRay;Shadowsocks,已规划,2026-12-05
+NekoRay 教程,客户端词,教程/实操,Windows/Linux 用户,/clients/nekoray/,P1,中,待核验,Google 中文 SERP 观察,基于 Qt 的跨平台代理前端,NekoRay/NekoBox 内核切换教程,客户端,sing-box;v2rayN,已规划,2026-12-05
+Hiddify 教程,客户端词,教程/实操,全平台开源用户,/clients/hiddify/,P1,中,待核验,Google 中文 SERP 观察,基于 sing-box 的多语言开源客户端,Hiddify 一键导入与分流设置,客户端,sing-box;FlClash,已规划,2026-12-05
+Clash 订阅导入,客户端词,教程/实操,新手用户,/tutorials/import-subscription/,P0,高,待核验,Google/Bing 中文 SERP 观察,高频新手卡点：链接格式与证书报错,三步导入订阅及失败报错修复,新手教程,Clash Verge Rev 教程;订阅更新失败,已规划,2026-12-05
+Clash 无法连接,问题词,故障诊断,遇到断网的 Clash 用户,/diagnostics/connection-failed/,P0,高,待核验,Google/Bing 中文 SERP 观察,常见原因：系统代理未开/端口冲突/订阅过期,五步快速定位 Clash 无法连接,网络诊断,VPN 连接失败怎么办;节点超时,已规划,2026-12-05
+ChatGPT 网络连接,AI 词,故障/指南,AI 日常用户,/ai-network/chatgpt/,P0,高,待核验,Google/Bing 中文 SERP 观察,香港节点被拒、Error 1020、无限转圈,ChatGPT 地区限制、TUN 模式与原生 IP 要求,AI 网络,ChatGPT 连接失败;AI 工具网络环境,已规划,2026-12-05
+ChatGPT 连接失败,AI 词,故障诊断,受阻用户,/ai-network/chatgpt/,P0,高,待核验,Google/Bing 中文 SERP 观察,WebSocket 长连接被拦截或 WebRTC 泄漏,清缓存/关扩展/防 WebRTC 泄漏排查,AI 网络,ChatGPT 网络连接;AI 应用无法连接,已规划,2026-12-05
+Claude 网络连接,AI 词,故障/指南,Claude 网页与 Claude Code 用户,/ai-network/claude/,P0,高,待核验,Google/Bing 中文 SERP 观察,Anthropic 风控极严，易封数据中心 IP,Claude 节点地区选择与账号风控规避,AI 网络,ChatGPT 网络连接;AI 编程工具连接问题,已规划,2026-12-05
+Gemini 网络问题,AI 词,故障/指南,Google AI 用户,/ai-network/gemini/,P0,中,待核验,Google/Bing 中文 SERP 观察,地区支持与 Google 账号归属地冲突,Gemini 地区检测机制与节点匹配,AI 网络,ChatGPT 网络连接;AI 应用网络故障诊断,已规划,2026-12-05
+Codex 网络连接,AI 词,教程/排障,开发者用户,/ai-network/codex-cli/,P1,中,待核验,Google 中文 SERP 观察,CLI 工具默认不走系统代理导致超时,终端环境变量代理与 TUN 模式配置,AI 网络,AI 编程工具连接问题;Claude 网络连接,已规划,2026-12-05
+AI 工具网络环境,AI 词,商业/指南,AI 重度用户,/vpn-recommend/ai-vpn/,P0,中,待核验,Google 中文 SERP 观察,需要低延迟且纯净 IP 的美日新节点,AI 场景机场筛选与多节点容灾方案,VPN 推荐,ChatGPT 网络连接;Claude 网络连接,已规划,2026-12-05
+AI 编程工具连接问题,AI 词,故障诊断,Cursor/Codex/Claude Code 用户,/ai-network/ai-coding-tools/,P0,中,待核验,Google 中文 SERP 观察,IDE/CLI 长连接中断与 TLS 证书报错,开发工具代理端口对接与 TUN 方案,AI 网络,Codex 网络连接;Claude 网络连接,已规划,2026-12-05
+Netflix VPN,流媒体词,商业/兼容,追剧用户,/streaming/netflix/,P0,高,待核验,Google/Bing 中文 SERP 观察,非原生 IP 仅能看自制剧,Netflix 解锁原理、非自制剧检测与节点选择,流媒体,流媒体线路;Netflix 无法播放,已规划,2026-12-05
+Netflix 无法播放,流媒体词,故障诊断,遇到代理提示的用户,/streaming/netflix/,P1,高,待核验,Google/Bing 中文 SERP 观察,提示 Proxy/Unblocker Detected,切换解锁节点与 DNS 分流排查,流媒体,Netflix VPN;流媒体无法播放,已规划,2026-12-05
+Disney+ 地区限制,流媒体词,指南/排障,流媒体用户,/streaming/disney-plus/,P1,中,待核验,Google 中文 SERP 观察,香港/新加坡/日本节点解锁差异,Disney+ 地区内容库与风控排查,流媒体,Netflix VPN;流媒体兼容性,已规划,2026-12-05
+YouTube 播放缓冲,流媒体词,故障诊断,视频用户,/streaming/youtube/,P1,中,待核验,Google/Bing 中文 SERP 观察,晚高峰 4K 卡顿与运营商 QOS,带宽、测速与 QUIC 协议影响分析,流媒体,晚高峰速度下降;VPN 速度,已规划,2026-12-05
+流媒体线路,流媒体词,信息/商业,追剧用户,/streaming/,P1,中,待核验,Google 中文 SERP 观察,家宽 IP / DNS 解锁与普通节点区别,流媒体解锁技术方案与推荐机场,流媒体,Netflix VPN;流媒体兼容性,已规划,2026-12-05
+VPN 连接失败怎么办,问题词,故障诊断,新手与排障用户,/diagnostics/connection-failed/,P0,高,待核验,Google/Bing 中文 SERP 观察,覆盖本地网络、时间同步、订阅失效,从本地到远端五层排障清单,网络诊断,Clash 无法连接;节点超时,已规划,2026-12-05
+VPN 速度慢怎么办,问题词,故障诊断,遇到卡顿的用户,/diagnostics/evening-peak-slow/,P0,高,待核验,Google/Bing 中文 SERP 观察,晚高峰丢包、节点过载、路由绕路,测速定位与换线/协议优化步骤,网络诊断,晚高峰速度下降;VPN 丢包,已规划,2026-12-05
+VPN 节点超时,问题词,故障诊断,测速全 Timeout 用户,/diagnostics/node-timeout/,P0,高,待核验,Google/Bing 中文 SERP 观察,本地系统时间偏差或节点被封,时间校准、订阅刷新与协议排查,网络诊断,VPN 连接失败怎么办;订阅更新失败,已规划,2026-12-05
+VPN 订阅无法更新,问题词,故障诊断,无法拉取节点用户,/diagnostics/subscription-error/,P0,中,待核验,Google 中文 SERP 观察,订阅域名被阻断或证书校验失败,开启代理更新/备用订阅地址方案,网络诊断,Clash 订阅导入;VPN 节点超时,已规划,2026-12-05
+VPN 延迟高,问题词,故障诊断,游戏/实时用户,/diagnostics/high-latency/,P1,中,待核验,Bing 中文 SERP 观察,地理绕路（如香港绕美）或入口拥堵,路由追踪与就近入口选择,网络诊断,VPN 延迟;VPN 速度慢怎么办,已规划,2026-12-05
+DNS 异常怎么办,问题词,故障诊断,网页打不开但节点正常用户,/diagnostics/dns-issue/,P0,中,待核验,Google 中文 SERP 观察,DNS 污染或 Fake-IP 冲突,Fake-IP 与 Redir-Host 切换及 DoH 配置,网络诊断,IP 显示异常;VPN 连接失败怎么办,已规划,2026-12-05
+代理配置错误,问题词,故障诊断,手动改配置用户,/diagnostics/config-error/,P1,中,待核验,Google 中文 SERP 观察,YAML 缩进错误或策略组引用缺失,常见配置校验与恢复默认模板,网络诊断,Clash 无法连接;订阅更新失败,已规划,2026-12-05
+机场是什么,基础词,百科/教程,纯新手,/tutorials/what-is-airport/,P0,高,待核验,Google/Bing 中文 SERP 观察,解释术语由来与工作原理,机场概念、术语与安全使用原则,新手教程,VPN 与机场的区别;机场代理,已规划,2026-12-05
+VPN 与机场的区别,基础词,信息对比,纯新手,/tutorials/vpn-vs-airport/,P0,高,待核验,Google/Bing 中文 SERP 观察,对比传统商业 VPN 与第三方订阅机场,协议、速度、价格与隐私维度对比,新手教程,机场是什么;VPN 推荐,已规划,2026-12-05
+如何选择机场,基础词,选购指南,新手用户,/tutorials/how-to-choose-airport/,P0,高,待核验,Google 中文 SERP 观察,选购 Checklist 与避坑红线,5 步筛选法：线路/月付/客户端/试错,新手教程,机场推荐;如何判断套餐性价比,已规划,2026-12-05
+如何判断套餐性价比,基础词,选购指南,比价用户,/tutorials/evaluate-pricing/,P1,中,待核验,Google 中文 SERP 观察,单价计算容易忽略倍率与晚高峰可用性,有效单价公式与隐性限制识别,新手教程,VPN 套餐;机场倍率,已规划,2026-12-05
+Windows 教程,平台词,教程/实操,Windows 用户,/tutorials/windows-guide/,P1,中,待核验,Google 中文 SERP 观察,推荐 Clash Verge Rev 与 v2rayN,Windows 客户端下载与系统代理设置,新手教程,Clash Verge Rev 教程;v2rayN 教程,已规划,2026-12-05
+macOS 教程,平台词,教程/实操,Mac 用户,/tutorials/macos-guide/,P1,中,待核验,Google 中文 SERP 观察,推荐 Clash Verge Rev / Stash / Surge,macOS 权限授权与增强模式配置,新手教程,Clash Verge Rev 教程;Stash 教程,已规划,2026-12-05
+Android 教程,平台词,教程/实操,安卓用户,/tutorials/android-guide/,P1,中,待核验,Google 中文 SERP 观察,推荐 FlClash / v2rayNG / NekoBox,安卓电池优化防杀后台设置,新手教程,手机 VPN;FlClash 教程,已规划,2026-12-05
+iOS 教程,平台词,教程/实操,iPhone/iPad 用户,/tutorials/ios-guide/,P1,中,待核验,Google 中文 SERP 观察,需要外区 Apple ID 下载 Shadowrocket,外区账号安全提示与小火箭配置,新手教程,Shadowrocket 教程;手机 VPN,已规划,2026-12-05
+路由器配置,平台词,教程/进阶,全屋覆盖用户,/tutorials/router-setup/,P1,中,待核验,Google 中文 SERP 观察,OpenWrt OpenClash / ShellCrash,软路由分流与 DNS 防泄漏要点,新手教程,多设备 VPN;Mihomo 教程,已规划,2026-12-05
+晚高峰体验,技术词,信息/评测,进阶用户,/network/evening-peak/,P1,中,待核验,Google 中文 SERP 观察,20:00-23:00 国际出口拥堵现象,晚高峰测试方法与抗拥堵线路对比,线路技术,晚高峰速度下降;IEPL 专线,已规划,2026-12-05
+节点倍率,技术词,百科/指南,机场用户,/network/node-multiplier/,P1,中,待核验,Google 中文 SERP 观察,0.1x 至 5x 倍率计费逻辑,节点倍率对套餐流量的真实影响,线路技术,机场倍率;机场流量,已规划,2026-12-05
+网络协议,技术词,百科,技术入门用户,/network/protocols/,P1,中,待核验,Google 中文 SERP 观察,SS/Trojan/VLESS/Hysteria2 演进,主流代理协议特性横向对比表,线路技术,Shadowsocks;VLESS;Trojan,已规划,2026-12-05
+IP 显示异常,诊断词,故障诊断,定位错乱用户,/diagnostics/ip-mismatch/,P1,中,待核验,Google 中文 SERP 观察,IPv6 泄漏或分流规则未命中,关闭 IPv6 泄漏与规则命中检查,网络诊断,DNS 异常怎么办;WebRTC 泄漏,已规划,2026-12-05
+流媒体无法播放,诊断词,故障诊断,追剧受阻用户,/diagnostics/streaming-blocked/,P1,中,待核验,Google 中文 SERP 观察,提示地区不可用或检测到代理,原生 IP 判断与客户端分流检查,网络诊断,Netflix 无法播放;Disney+ 地区限制,已规划,2026-12-05
+AI 应用无法连接,诊断词,故障诊断,AI 工具用户,/diagnostics/ai-blocked/,P0,中,待核验,Google 中文 SERP 观察,ChatGPT/Claude 报错 1020 或地区不支持,AI 专有分流规则与节点更换清单,网络诊断,ChatGPT 连接失败;Claude 网络连接,已规划,2026-12-05
+晚高峰速度下降,诊断词,故障诊断,晚间卡顿用户,/diagnostics/evening-peak-slow/,P1,中,待核验,Google 中文 SERP 观察,白天满速晚上卡顿,识别超售、直连拥堵与换线建议,网络诊断,VPN 速度慢怎么办;晚高峰体验,已规划,2026-12-05
+VPN 百科,百科词,信息定义,入门用户,/wiki/vpn/,P1,中,待核验,Bing 中文 SERP 观察,虚拟专用网络标准定义与加密原理,VPN 协议与代理工具的概念边界,知识百科,代理;机场;TLS,已规划,2026-12-05
+代理百科,百科词,信息定义,入门用户,/wiki/proxy/,P2,低,待核验,Bing 中文 SERP 观察,HTTP/SOCKS5 代理工作层级,正向代理与系统代理机制,知识百科,VPN;TCP;UDP,已规划,2026-12-05
+DNS 百科,百科词,信息定义,进阶用户,/wiki/dns/,P1,中,待核验,Google 中文 SERP 观察,DNS 解析、污染与 DoH/DoT,代理环境下的 DNS 防泄漏原理,知识百科,DNS 异常怎么办;IP,已规划,2026-12-05
+TLS 百科,百科词,信息定义,进阶用户,/wiki/tls/,P2,低,待核验,Google 中文 SERP 观察,TLS 1.3 与 Reality 握手指纹,加密握手在抗识别中的作用,知识百科,Trojan;VLESS,已规划,2026-12-05
+品牌对比,对比词,商业调研,决策前用户,/compare/,P0,高,待核验,Google 中文 SERP 观察,用户常在两家旗舰或性价比品牌间犹豫,多维客观对比矩阵与适用场景区分,品牌对比,VPN 排行榜;品牌库,已规划,2026-12-05
+行业资讯,资讯词,信息动态,老用户与观察者,/news/,P2,低,待核验,Google 中文 SERP 观察,客户端版本发布与协议规则变动,客观记录版本更新与产品资料变动,行业资讯,Clash Verge Rev 教程;sing-box 教程,已规划,2026-12-05
+WgetCloud 评测,品牌评测词,商业/评测,品牌调研用户,/reviews/wgetcloud/,P1,中,待核验,Google 中文 SERP 观察,老牌高端专线机场搜索量大,基于公开资料与评测维度的客观分析,深度评测,WgetCloud 套餐;微基云,已规划,2026-12-05
+TAG 机场评测,品牌评测词,商业/评测,全球节点需求用户,/reviews/tag-internet/,P1,中,待核验,Google 中文 SERP 观察,主打多国家地区与流媒体解锁,全球节点覆盖与套餐结构分析,深度评测,TAG 机场;流媒体线路,已规划,2026-12-05
+Fastlink 评测,品牌评测词,商业/评测,性价比用户,/reviews/fastlink/,P1,中,待核验,Google 中文 SERP 观察,老牌中转/专线混合机场,套餐性价比与适用人群分析,深度评测,Fastlink 价格;性价比机场,已规划,2026-12-05
+大哥云评测,品牌评测词,商业/评测,稳定办公用户,/reviews/dageyun/,P1,中,待核验,Google 中文 SERP 观察,运营多年的中端稳定机场,套餐结构与多客户端兼容性分析,深度评测,大哥云;稳定机场,已规划,2026-12-05
+飞兔云评测,品牌评测词,商业/评测,入门用户,/reviews/feitu-cloud/,P1,中,待核验,Google 中文 SERP 观察,入门低价多节点机场,入门套餐门槛与风险提示,深度评测,飞兔云;便宜机场,已规划,2026-12-05
+WgetCloud 对比 TAG,品牌对比词,商业决策,高端用户,/compare/wgetcloud-vs-tag/,P1,中,待核验,Google 中文 SERP 观察,两家高价位机场路线差异明显,稳定性热备 vs 全球冷门节点覆盖对比,品牌对比,WgetCloud 评测;TAG 机场评测,已规划,2026-12-05
+Fastlink 对比 大哥云,品牌对比词,商业决策,中端用户,/compare/fastlink-vs-dageyun/,P1,中,待核验,Google 中文 SERP 观察,¥20/月价位主流对比,套餐流量、线路与适用场景对比,品牌对比,Fastlink 评测;大哥云评测,已规划,2026-12-05
+按量付费机场,价格/场景词,商业调研,低频用户,/vpn-recommend/pay-as-you-go/,P1,中,待核验,Google 中文 SERP 观察,不限时流量包适合偶尔查资料/AI,按量付费机制与有效期核查要点,VPN 推荐,便宜机场;AI 工具网络环境,已规划,2026-12-05
+IPLC 线路机场排行,排行词,商业调研,极致低延迟用户,/ranking/iepl-iplc/,P1,中,待核验,Google 中文 SERP 观察,寻找真专线机场,专线核验标准与上榜品牌依据,机场排行,IEPL 专线;IPLC 专线,已规划,2026-12-05
+IEPL 线路机场排行,排行词,商业调研,专线用户,/ranking/iepl-iplc/,P1,中,待核验,Google 中文 SERP 观察,2026 主流专线技术榜单,IEPL 品牌矩阵与晚高峰稳定性考量,机场排行,IEPL 专线;稳定机场,已规划,2026-12-05
+流媒体使用场景推荐,场景词,商业调研,追剧用户,/vpn-recommend/streaming-vpn/,P1,中,待核验,Google 中文 SERP 观察,关注 4K 与跨区解锁,流媒体解锁兼容与流量需求推荐,VPN 推荐,Netflix VPN;Disney+ 地区限制,已规划,2026-12-05
+新手 VPN 选择指南,指南词,信息/商业,纯新手,/vpn-recommend/beginner-guide/,P0,高,待核验,Google 中文 SERP 观察,降低入门门槛与防踩坑,新手从零选购到连网完整路线,VPN 推荐,如何选择机场;VPN 哪个好用,已规划,2026-12-05
+Hysteria 2 协议,技术词,百科/协议,进阶用户,/network/protocols/,P1,中,待核验,Google 中文 SERP 观察,基于 QUIC 的高速抗丢包协议,Hysteria 2 适用场景与运营商 QoS 注意点,线路技术,网络协议;VLESS,已规划,2026-12-05
+Reality 协议,技术词,百科/协议,进阶用户,/network/protocols/,P1,中,待核验,Google 中文 SERP 观察,VLESS-Reality 免证书伪装技术,Reality 抗主动探测原理简介,线路技术,VLESS;TLS,已规划,2026-12-05
+WebRTC 泄漏,AI/诊断词,故障诊断,隐私与 AI 用户,/ai-network/chatgpt/,P1,中,待核验,Google 中文 SERP 观察,导致 ChatGPT/Claude 识别真实 IP,浏览器 WebRTC 泄漏检测与防护,AI 网络,ChatGPT 连接失败;IP 显示异常,已规划,2026-12-05
+终端代理设置,开发词,教程/排障,开发者,/ai-network/codex-cli/,P1,中,待核验,Google 中文 SERP 观察,Git/npm/Claude Code/Codex 命令行代理,http_proxy 与 TUN 模式对比配置,AI 网络,Codex 网络连接;AI 编程工具连接问题,已规划,2026-12-05
+TUN 模式是什么,客户端词,百科/教程,桌面用户,/clients/clash-verge-rev/,P1,中,待核验,Google 中文 SERP 观察,系统代理与虚拟网卡模式区别,TUN 模式原理与适用场景,客户端,Clash Verge Rev 教程;ChatGPT 网络连接,已规划,2026-12-05
+Rule 规则模式,客户端词,百科/教程,新手用户,/tutorials/import-subscription/,P1,中,待核验,Google 中文 SERP 观察,规则模式 vs 全局模式 vs 直连模式,三种代理模式切换建议,新手教程,Clash 订阅导入;DNS 异常怎么办,已规划,2026-12-05
+家宽 IP 与原生 IP,技术词,百科/商业,流媒体与 AI 用户,/streaming/native-ip/,P1,中,待核验,Google 中文 SERP 观察,住宅 IP 对 TikTok/Claude/Netflix 影响,机房 IP、广播 IP 与原生家宽 IP 辨析,流媒体,流媒体线路;AI 工具网络环境,已规划,2026-12-05
+HBO Max VPN,流媒体词,指南,美剧用户,/streaming/hbo-dazn/,P2,低,待核验,Google 中文 SERP 观察,Max 美区节点解锁要求,Max 与 DAZN 地区访问说明,流媒体,Netflix VPN;流媒体兼容性,已规划,2026-12-05
+DAZN VPN,流媒体词,指南,体育直播用户,/streaming/hbo-dazn/,P2,低,待核验,Google 中文 SERP 观察,体育赛事直播对 IP 纯净度要求高,DAZN 地区封锁与带宽要求,流媒体,流媒体兼容性;VPN 速度,已规划,2026-12-05
+Hulu VPN,流媒体词,指南,日美剧用户,/streaming/hbo-dazn/,P2,低,待核验,Google 中文 SERP 观察,Hulu 美区与日区独立运营,Hulu 访问要求与常见报错,流媒体,Netflix VPN;Disney+ 地区限制,已规划,2026-12-05
+机场跑路怎么办,安全词,指南/避坑,受损与谨慎用户,/vpn-recommend/monthly-vpn/,P1,中,待核验,Google 中文 SERP 观察,跑路前兆与备用方案准备,防跑路 5 条铁律与主备机场搭配,VPN 推荐,月付 VPN;如何选择机场,已规划,2026-12-05
+如何购买套餐,基础词,教程,纯新手,/tutorials/how-to-buy/,P1,中,待核验,Google 中文 SERP 观察,注册邮箱选择、支付方式与隐私注意,安全购买流程与支付注意事项,新手教程,如何选择机场;VPN 套餐,已规划,2026-12-05
+VPN 基础知识,基础词,百科/教程,纯新手,/tutorials/vpn-basics/,P1,中,待核验,Bing 中文 SERP 观察,加密隧道、节点、分流基础概念,零基础网络代理入门地图,新手教程,机场是什么;VPN 百科,已规划,2026-12-05
+TCP 与 UDP 区别,技术词,百科,技术用户,/wiki/tcp-udp/,P2,低,待核验,Bing 中文 SERP 观察,代理协议中 UDP 转发对游戏/QUIC 的影响,TCP/UDP 传输特性与代理配置关联,知识百科,网络协议;Hysteria 2 协议,已规划,2026-12-05
+路由与分流原理,技术词,百科,进阶用户,/wiki/routing/,P2,低,待核验,Google 中文 SERP 观察,GeoIP / GeoSite 规则库匹配机制,分流规则如何决定流量走直连还是代理,知识百科,DNS 百科;Rule 规则模式,已规划,2026-12-05
+带宽与吞吐量,技术词,百科,进阶用户,/wiki/bandwidth/,P2,低,待核验,Bing 中文 SERP 观察,带宽 Mbps 与下载速度 MB/s 换算,影响实际测速的带宽瓶颈解析,知识百科,VPN 速度;晚高峰体验,已规划,2026-12-05
+关于 GaoSuVPN,品牌词,导航/信任,全站用户,/about/,P1,低,待核验,站内信任建设,第三方评测独立性与编辑团队说明,品牌使命、评测原则与联系方式,品牌导航,商业推广披露;评测方法论,已规划,2026-12-05
+商业推广披露,合规词,信息/信任,全站用户,/disclosure/,P1,低,待核验,GEO/AEO 透明度要求,明确披露返佣链接与客观排名独立性,联盟推广规则与利益冲突声明,品牌导航,关于 GaoSuVPN;评测方法论,已规划,2026-12-05

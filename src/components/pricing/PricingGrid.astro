@@ -1,0 +1,84 @@
+---
+import type { PricingPlan } from '../../types/domain';
+
+interface Props {
+  plans: PricingPlan[];
+  showBrandColumn?: boolean;
+}
+
+const { plans, showBrandColumn = true } = Astro.props;
+
+function formatPrice(val: number | null): string {
+  return val === null ? '—' : `¥${val}`;
+}
+---
+
+<div class="table-wrap" aria-label="统一价格套餐对比表">
+  <table>
+    <thead>
+      <tr>
+        {showBrandColumn && <th>品牌</th>}
+        <th>套餐名称</th>
+        <th>月付</th>
+        <th>季付 / 半年付</th>
+        <th>年付</th>
+        <th>一次性</th>
+        <th>每月流量 / 倍率</th>
+        <th>线路与设备</th>
+        <th>核验来源</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        plans.map((plan) => (
+          <tr>
+            {showBrandColumn && (
+              <td>
+                <a href={`/brands/${plan.brand_slug}/`}>
+                  <strong>{plan.brand_name}</strong>
+                </a>
+              </td>
+            )}
+            <td>
+              <strong>{plan.plan_name}</strong>
+              {plan.price_note && <div class="plan-note">{plan.price_note}</div>}
+            </td>
+            <td class="mono">{formatPrice(plan.monthly_price)}</td>
+            <td class="mono">
+              {formatPrice(plan.quarterly_price)} / {formatPrice(plan.semiannual_price)}
+            </td>
+            <td class="mono">{formatPrice(plan.annual_price)}</td>
+            <td class="mono">{formatPrice(plan.onetime_price)}</td>
+            <td>
+              <div>{plan.monthly_traffic}</div>
+              <div class="plan-sub">倍率：{plan.traffic_multiplier}</div>
+            </td>
+            <td>
+              <div>{plan.route_type}</div>
+              <div class="plan-sub">设备：{plan.device_limit}</div>
+            </td>
+            <td>
+              <div>{plan.source_name}</div>
+              <div class="plan-sub mono">{plan.updated_at}</div>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .plan-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    max-width: 28ch;
+  }
+
+  .plan-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+</style>

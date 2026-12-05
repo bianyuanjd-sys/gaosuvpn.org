@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ReviewMethodology from '../../components/reviews/ReviewMethodology.astro';
+import { REVIEWS } from '../../data/reviews';
+---
+
+<BaseLayout
+  title="品牌深度评测中心 — 15 维证据体系评测"
+  description="基于 A–E 五级证据分类的独立机场与 VPN 评测报告，透明披露测试环境、资料来源、观察结果与评测局限性。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '深度评测' }]} />
+      <h1>品牌深度评测中心</h1>
+      <p class="section-desc" style="margin-bottom: 1.5rem;">
+        每篇评测均区分官方公开资料、第三方公开资料、实际测试记录与编辑分析，未实测项目绝不冒充亲测。
+      </p>
+
+      <ReviewMethodology />
+
+      <div class="grid-2" style="margin-top: 1.75rem;">
+        {
+          REVIEWS.map((rev) => (
+            <article class="card">
+              <div style="display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="badge badge-primary">{rev.brand_name}</span>
+                <span class="mono" style="font-size: 0.8rem; color: var(--text-muted);">{rev.updated_at}</span>
+              </div>
+              <h2 style="font-size: 1.18rem; margin: 0.35rem 0 0.6rem;">
+                <a href={`/reviews/${rev.review_slug}/`}>{rev.title}</a>
+              </h2>
+              <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0 0 0.85rem;">{rev.summary}</p>
+              <a href={`/reviews/${rev.review_slug}/`} class="btn btn-outline">阅读完整评测与证据清单 →</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

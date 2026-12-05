@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../navigation/Breadcrumb.astro';
+import ArticleSidebar from './ArticleSidebar.astro';
+import ArticleRelated from './ArticleRelated.astro';
+import type { SectionTopicItem } from '../../data/topics/sections';
+import { SITE_CONFIG } from '../../data/site';
+
+interface Props {
+  sectionLabel: string;
+  sectionHref: string;
+  topic: SectionTopicItem;
+}
+
+const { sectionLabel, sectionHref, topic } = Astro.props;
+const tocItems = [
+  { id: 'key-points', label: '关键原理与背景', depth: 2 as const },
+  { id: 'checklist', label: '可执行核查清单', depth: 2 as const },
+  ...(topic.relatedLinks.length > 0 ? [{ id: 'related', label: '相关延伸专题', depth: 2 as const }] : []),
+];
+
+const pageUrl = new URL(Astro.url.pathname, SITE_CONFIG.domain).toString();
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: topic.title,
+    description: topic.description,
+    datePublished: topic.updatedAt,
+    dateModified: topic.updatedAt,
+    mainEntityOfPage: pageUrl,
+    author: { '@type': 'Organization', name: 'GaoSuVPN 网络评测实验室' },
+  },
+];
+---
+
+<BaseLayout title={topic.title} description={topic.description} ogType="article" modifiedTime={topic.updatedAt} schemas={schemas}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: sectionLabel, href: sectionHref }, { label: topic.title }]} />
+
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="prose">
+            <span class="badge badge-primary">{sectionLabel} · 更新于 {topic.updatedAt}</span>
+            <h1 style="margin: 0.45rem 0 0.85rem; font-size: clamp(1.6rem, 2.6vw, 2.05rem); line-height: 1.28;">
+              {topic.title}
+            </h1>
+
+            <blockquote class="editorial-quote">
+              {topic.directAnswer}
+            </blockquote>
+
+            <h2 id="key-points">关键原理与背景</h2>
+            <ul>{topic.points.map((p) => <li>{p}</li>)}</ul>
+
+            <h2 id="checklist">可执行核查清单</h2>
+            <ol>{topic.checklist.map((c) => <li>{c}</li>)}</ol>
+
+            {topic.relatedLinks.length > 0 && (
+              <>
+                <h2 id="related">相关延伸专题</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+                  {topic.relatedLinks.map((l) => <a href={l.href} class="btn btn-outline">{l.label} →</a>)}
+                </div>
+              </>
+            )}
+          </div>
+
+          <ArticleRelated currentSlug={topic.slug} currentSection={topic.section} />
+        </div>
+
+        <ArticleSidebar
+          tocItems={tocItems}
+          tocTitle="专题目录"
+          currentSlug={topic.slug}
+          currentSection={topic.section}
+          showBrandPortal={topic.section === 'vpn-recommend'}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

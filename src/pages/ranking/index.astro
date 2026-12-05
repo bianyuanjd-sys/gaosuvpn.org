@@ -1,0 +1,323 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import EditorialCover from '../../components/widgets/EditorialCover.astro';
+import RankingList from '../../components/brands/RankingList.astro';
+import FAQSection from '../../components/widgets/FAQSection.astro';
+import ReviewMethodology from '../../components/reviews/ReviewMethodology.astro';
+import TableOfContents from '../../components/articles/TableOfContents.astro';
+import { BRANDS } from '../../data/brands';
+import { GLOBAL_FAQS } from '../../data/faq';
+
+const allArticles = await getCollection('articles');
+const hotArticles = [...allArticles].slice(0, 5);
+
+const tocItems = [
+  { id: 'overview', label: '2026 机场速览', depth: 2 as const },
+  { id: 'why-dedicated', label: '为什么要选专线机场', depth: 2 as const },
+  { id: 'comparison', label: '横向对比', depth: 2 as const },
+  ...BRANDS.map((b) => ({
+    id: `brand-${b.brand_slug}`,
+    label: b.brand_name,
+    depth: 3 as const,
+  })),
+  { id: 'faq', label: '常见问题', depth: 2 as const },
+  { id: 'methodology', label: '评测证据分级', depth: 2 as const },
+];
+
+const subRankings = [
+  { slug: 'high-speed', title: '高速机场排行' },
+  { slug: 'stability', title: '稳定性排行' },
+  { slug: 'value', title: '性价比排行' },
+  { slug: 'iepl-iplc', title: 'IEPL/IPLC 专线' },
+  { slug: 'monthly', title: '月付防跑路' },
+];
+---
+
+<BaseLayout
+  title="2026 专线与高性价比机场推荐排行榜 — IEPL/IPLC 套餐与客户端对比"
+  description="2026 年第三方机场推荐排行榜，横向对比边缘节点、速界、快狸、可信云、光年梯、极连云等 13 家品牌的线路、套餐价格与客户端兼容性。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '机场排行' }]} />
+
+      <div class="article-layout">
+        <div class="article-main">
+          <h1 class="article-h1">2026 专线与高性价比机场推荐：IEPL/IPLC 套餐与客户端对比</h1>
+
+          <blockquote class="editorial-quote">
+            想选稳定机场，却被线路名称和套餐档位绕晕？本文把 13 家已收录品牌的公开套餐、IEPL/BGP 线路与客户端要求放在一起横向比较，帮你找到值得先月付试用的选择。
+          </blockquote>
+
+          <div class="article-meta-line">最后更新：2026-12-05</div>
+
+          <EditorialCover />
+
+          <div class="category-pills" aria-label="细分榜单切换">
+            <a href="/ranking/" class="pill is-active">全部 13 家</a>
+            {subRankings.map((r) => (
+              <a href={`/ranking/${r.slug}/`} class="pill">{r.title}</a>
+            ))}
+          </div>
+
+          <h2 id="overview" class="section-h2">2026 机场速览</h2>
+          <div class="table-wrap" style="margin-bottom: 2rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>品牌名称</th>
+                  <th>参考起步价 / 流量</th>
+                  <th>线路架构</th>
+                  <th>官网入口</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BRANDS.map((b, idx) => (
+                  <tr>
+                    <td class="mono"><strong>#{idx + 1}</strong></td>
+                    <td>
+                      <a href={`#brand-${b.brand_slug}`} class="tbl-brand">
+                        <img src={b.brand_logo} alt={b.brand_name} width="24" height="24" style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 5px; object-fit: cover;" />
+                        <span>{b.brand_name}</span>
+                        {b.featured_badge && <span class="badge badge-featured">{b.featured_badge}</span>}
+                      </a>
+                    </td>
+                    <td class="mono">{b.pricing_reference}</td>
+                    <td>{b.network_routes.join(' / ')}</td>
+                    <td>
+                      <a href={b.promotion_url} target="_blank" rel="nofollow sponsored noopener" class="tbl-cta">
+                        官网 ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="why-dedicated" class="section-h2">为什么要选专线机场</h2>
+          <div class="prose" style="margin-bottom: 2rem;">
+            <p>
+              在 2026 年的跨境网络环境下，普通公网直连（如 163 骨干网）在晚高峰（20:00–23:00）极易出现高丢包与速度骤降。采用 <strong>IEPL/IPLC 内网专线</strong> 或 <strong>BGP 多线优化中转</strong> 的机场，通过国内多线入口加密直通海外落地机房，能显著降低抖动并提升 4K 流媒体与 AI 工具连接稳定性。
+            </p>
+            <ul>
+              <li><strong>适合人群</strong>：跨境外贸办公、高频使用 ChatGPT / Claude / Codex 的开发者、以及追求晚高峰 4K 不卡顿的用户。</li>
+              <li><strong>避坑原则</strong>：无论品牌口碑如何，首次上车务必坚持<strong>月付测试</strong>，确认本地电信/联通/移动晚高峰表现后再考虑季付。</li>
+            </ul>
+          </div>
+
+          <h2 id="comparison" class="section-h2">横向对比（13 家品牌详情）</h2>
+          <RankingList brands={BRANDS} />
+
+          <div id="faq" style="margin-top: 2.25rem;">
+            <FAQSection faqs={GLOBAL_FAQS} />
+          </div>
+
+          <div id="methodology" style="margin-top: 2rem;">
+            <ReviewMethodology />
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="文章目录与热门文章">
+          <TableOfContents items={tocItems} title="目录" />
+
+          <div class="card hot-card">
+            <div class="hot-title">热门文章</div>
+            <ul class="hot-list">
+              {hotArticles.map((art) => (
+                <li>
+                  <a href={`/${art.data.section}/${art.slug}/`}>{art.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .article-h1 {
+    margin: 0.25rem 0 1rem;
+    font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+    line-height: 1.28;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .editorial-quote {
+    margin: 0 0 0.85rem;
+    padding: 0.2rem 0 0.2rem 1rem;
+    border-left: 3px solid var(--quote-accent);
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .article-meta-line {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.34rem 0.85rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .pill:hover,
+  .pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .section-h2 {
+    position: relative;
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .section-h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 5px;
+    height: 1.1em;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+  }
+
+  .tbl-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .tbl-brand:hover {
+    color: var(--accent);
+  }
+
+  .tbl-cta {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Right Sticky Sidebar matching reference screenshot */
+  .article-sidebar {
+    position: sticky;
+    top: 82px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .toc-nav {
+    border-left: 1.5px solid var(--border-subtle);
+    padding-left: 0.9rem;
+  }
+
+  .toc-root,
+  .toc-sub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .toc-sub {
+    padding-left: 0.85rem;
+    margin-top: 0.35rem;
+  }
+
+  .toc-link {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    transition: color var(--transition);
+  }
+
+  .toc-link:hover {
+    color: var(--accent);
+  }
+
+  .toc-sub-link {
+    font-size: 0.79rem;
+  }
+
+  .hot-card {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .hot-title {
+    font-size: 0.95rem;
+    font-weight: 750;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .hot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .hot-list a {
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    display: block;
+  }
+
+  .hot-list a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1024px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .article-sidebar {
+      position: static;
+    }
+  }
+</style>

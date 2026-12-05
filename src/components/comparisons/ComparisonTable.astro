@@ -1,0 +1,54 @@
+---
+import type { BrandRecord } from '../../types/domain';
+
+interface Props {
+  brands: BrandRecord[];
+}
+
+const { brands } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>对比维度</th>
+        {brands.map((b) => <th><a href={`/brands/${b.brand_slug}/`}>{b.brand_name}</a></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>品牌定位</th>
+        {brands.map((b) => <td>{b.brand_positioning}</td>)}
+      </tr>
+      <tr>
+        <th>参考价格门槛</th>
+        {brands.map((b) => <td class="mono">{b.pricing_reference}</td>)}
+      </tr>
+      <tr>
+        <th>核心线路架构</th>
+        {brands.map((b) => <td>{b.network_routes.join('、')}</td>)}
+      </tr>
+      <tr>
+        <th>支持客户端</th>
+        {brands.map((b) => <td>{b.supported_clients.join('、')}</td>)}
+      </tr>
+      <tr>
+        <th>AI 应用兼容</th>
+        {brands.map((b) => <td>{b.ai_compatibility}</td>)}
+      </tr>
+      <tr>
+        <th>流媒体支持</th>
+        {brands.map((b) => <td>{b.streaming_support}</td>)}
+      </tr>
+      <tr>
+        <th>主要局限与风险</th>
+        {brands.map((b) => <td>{b.limitations[0] ?? '—'}</td>)}
+      </tr>
+      <tr>
+        <th>核验日期</th>
+        {brands.map((b) => <td class="mono">{b.last_verified}</td>)}
+      </tr>
+    </tbody>
+  </table>
+</div>

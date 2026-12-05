@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleSidebar from '../../components/articles/ArticleSidebar.astro';
+import ArticleRelated from '../../components/articles/ArticleRelated.astro';
+import { WIKI_TERMS, getWikiBySlug } from '../../data/wiki';
+
+export function getStaticPaths() {
+  return WIKI_TERMS.map((term) => ({
+    params: { slug: term.slug },
+    props: { term },
+  }));
+}
+
+const { term } = Astro.props;
+const related = term.related_terms
+  .map((slug) => getWikiBySlug(slug))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+const tocItems = [
+  { id: 'explanation', label: '原理延展与实际应用', depth: 2 as const },
+  ...(related.length > 0 ? [{ id: 'related-terms', label: '关联词条', depth: 2 as const }] : []),
+];
+---
+
+<BaseLayout title={`${term.term} (${term.english_name}) — 技术百科`} description={term.direct_definition}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '知识百科', href: '/wiki/' }, { label: term.term }]} />
+
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="prose">
+            <span class="badge badge-primary">{term.category}</span>
+            <h1 style="margin: 0.45rem 0 0.25rem; font-size: clamp(1.6rem, 2.6vw, 2.05rem); line-height: 1.28;">
+              {term.term}
+            </h1>
+            <p class="mono" style="color: var(--text-muted); margin: 0 0 1rem;">{term.english_name}</p>
+
+            <blockquote class="editorial-quote">
+              {term.direct_definition}
+            </blockquote>
+
+            <h2 id="explanation">原理延展与实际应用</h2>
+            <p>{term.explanation}</p>
+
+            {related.length > 0 && (
+              <>
+                <h2 id="related-terms">关联词条</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  {related.map((r) => <a href={`/wiki/${r.slug}/`} class="btn btn-outline">{r.term}</a>)}
+                </div>
+              </>
+            )}
+          </div>
+
+          <ArticleRelated currentSlug={term.slug} currentSection="diagnostics" />
+        </div>
+
+        <ArticleSidebar tocItems={tocItems} tocTitle="词条目录" currentSlug={term.slug} currentSection="diagnostics" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

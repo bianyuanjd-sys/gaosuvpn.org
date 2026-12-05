@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+const topics = getTopicsBySection('streaming');
+const articles = (await getCollection('articles')).filter((a) => a.data.section === 'streaming');
+---
+
+<BaseLayout
+  title="流媒体网络专题 — Netflix / Disney+ / YouTube 解锁与缓冲优化"
+  description="解析 Netflix 非自制剧屏蔽、Disney+ 地区限制、YouTube 4K 缓冲排查以及原生 IP 与家宽 IP 区别。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '流媒体' }]} />
+      <h1>流媒体兼容与跨区解锁专题</h1>
+      <p class="section-desc" style="margin-bottom: 1.75rem;">
+        针对主流跨区流媒体平台的解锁原理、地区内容差异与高码率播放带宽要求提供系统指引。
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        {
+          topics.map((t) => (
+            <a href={`/streaming/${t.slug}/`} class="card">
+              <span class="badge badge-primary">流媒体专题</span>
+              <h2 style="font-size: 1.1rem; margin: 0.45rem 0 0.35rem;">{t.title}</h2>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">{t.description}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <h2>深度流媒体指南</h2>
+      <div class="grid-2" style="margin-top: 1rem;">
+        {
+          articles.map((a) => (
+            <ArticleCard
+              href={`/streaming/${a.slug}/`}
+              title={a.data.title}
+              description={a.data.description}
+              category={a.data.category}
+              updatedAt={a.data.updatedAt}
+              readingTime={a.data.readingTime}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import NetworkDiagram from '../../components/widgets/NetworkDiagram.astro';
+import { NETWORK_TOPICS } from '../../data/network';
+---
+
+<BaseLayout
+  title="全球线路与网络技术中心 — IEPL / IPLC / BGP / CN2 / 晚高峰"
+  description="系统解析 IEPL、IPLC、BGP 中转、CN2 GIA 与公网直连线路差异，以及延迟、丢包率、晚高峰拥堵、节点倍率与代理协议原理。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ label: '线路技术' }]} />
+      <h1>全球线路与网络技术中心</h1>
+      <p class="section-desc" style="margin-bottom: 1.5rem;">
+        理解底层线路传输路径与协议特性，是避免高价买到“假专线”或晚高峰严重丢包的关键。
+      </p>
+
+      <NetworkDiagram />
+
+      <div class="grid-3" style="margin-top: 1.75rem;">
+        {
+          NETWORK_TOPICS.map((topic) => (
+            <a href={`/network/${topic.slug}/`} class="card">
+              <span class="badge badge-primary">{topic.osi_layer.split('（')[0]}</span>
+              <h2 style="font-size: 1.08rem; margin: 0.45rem 0 0.4rem;">{topic.name}</h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+                {topic.direct_answer.slice(0, 88)}...
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

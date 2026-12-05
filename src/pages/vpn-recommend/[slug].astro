@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCollectionPage from '../../components/articles/ArticleCollectionPage.astro';
+import TopicSectionPage from '../../components/articles/TopicSectionPage.astro';
+import { getTopicsBySection } from '../../data/topics/sections';
+
+export async function getStaticPaths() {
+  const articles = (await getCollection('articles')).filter((a) => a.data.section === 'vpn-recommend');
+  const topics = getTopicsBySection('vpn-recommend');
+  return [
+    ...articles.map((entry) => ({ params: { slug: entry.slug }, props: { kind: 'article' as const, entry } })),
+    ...topics.map((topic) => ({ params: { slug: topic.slug }, props: { kind: 'topic' as const, topic } })),
+  ];
+}
+
+const props = Astro.props;
+---
+
+{
+  props.kind === 'article' ? (
+    <ArticleCollectionPage entry={props.entry} sectionLabel="VPN 推荐" sectionHref="/vpn-recommend/" />
+  ) : (
+    <TopicSectionPage topic={props.topic} sectionLabel="VPN 推荐" sectionHref="/vpn-recommend/" />
+  )
+}
