@@ -3,7 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../navigation/Breadcrumb.astro';
 import ArticleSidebar from './ArticleSidebar.astro';
 import ArticleRelated from './ArticleRelated.astro';
-import type { SectionTopicItem } from '../../data/topics/sections';
+import FAQSection from '../widgets/FAQSection.astro';
+import type { SectionTopicItem } from '../../data/topics/types';
 import { SITE_CONFIG } from '../../data/site';
 
 interface Props {
@@ -13,14 +14,20 @@ interface Props {
 }
 
 const { sectionLabel, sectionHref, topic } = Astro.props;
+
+const extraSections = topic.sections ?? [];
+const faqs = topic.faqs ?? [];
+
 const tocItems = [
-  { id: 'key-points', label: '关键原理与背景', depth: 2 as const },
+  { id: 'key-points', label: '核心要点与结论', depth: 2 as const },
+  ...extraSections.map((s) => ({ id: s.id, label: s.heading, depth: 2 as const })),
   { id: 'checklist', label: '可执行核查清单', depth: 2 as const },
+  ...(faqs.length > 0 ? [{ id: 'topic-faq', label: '常见问题解答', depth: 2 as const }] : []),
   ...(topic.relatedLinks.length > 0 ? [{ id: 'related', label: '相关延伸专题', depth: 2 as const }] : []),
 ];
 
 const pageUrl = new URL(Astro.url.pathname, SITE_CONFIG.domain).toString();
-const schemas = [
+const schemas: Array<Record<string, unknown>> = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -32,6 +39,18 @@ const schemas = [
     author: { '@type': 'Organization', name: 'GaoSuVPN 网络评测实验室' },
   },
 ];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
 ---
 
 <BaseLayout title={topic.title} description={topic.description} ogType="article" modifiedTime={topic.updatedAt} schemas={schemas}>
@@ -51,11 +70,50 @@ const schemas = [
               {topic.directAnswer}
             </blockquote>
 
-            <h2 id="key-points">关键原理与背景</h2>
+            <h2 id="key-points">核心要点与结论</h2>
             <ul>{topic.points.map((p) => <li>{p}</li>)}</ul>
+
+            {extraSections.map((sec) => (
+              <>
+                <h2 id={sec.id}>{sec.heading}</h2>
+                {sec.paragraphs.map((para) => <p>{para}</p>)}
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul>
+                    {sec.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                )}
+                {sec.code && (
+                  <pre><code>{sec.code.content}</code></pre>
+                )}
+                {sec.table && (
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => <th>{h}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell) => <td>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            ))}
 
             <h2 id="checklist">可执行核查清单</h2>
             <ol>{topic.checklist.map((c) => <li>{c}</li>)}</ol>
+
+            {faqs.length > 0 && (
+              <div id="topic-faq" style="margin-top: 2rem;">
+                <FAQSection faqs={faqs} title="常见问题解答" />
+              </div>
+            )}
 
             {topic.relatedLinks.length > 0 && (
               <>
@@ -75,7 +133,7 @@ const schemas = [
           tocTitle="专题目录"
           currentSlug={topic.slug}
           currentSection={topic.section}
-          showBrandPortal={topic.section === 'vpn-recommend'}
+          showBrandPortal={topic.section === 'vpn-recommend' || topic.section === 'ai-network' || topic.section === 'streaming'}
         />
       </div>
     </div>

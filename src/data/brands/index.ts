@@ -53,8 +53,8 @@ export const BRANDS: BrandRecord[] = [
     brand_website: 'https://vipmjj01.jlyvipaff.com/#/?code=V5AAqBYr',
     brand_type: '多站 BGP 中转 + IPLC/IEPL 专线机场',
     brand_description:
-      '本站主推 #2。采用多站 BGP 中转结合专线架构，国内访问速度快，适合游戏、视频与日常办公；第三方榜单标注综合评分 9.6、平均延迟 42ms、150+ 节点、99.8% 可用率。',
-    brand_positioning: '本站主推 #2 · 稳定优先 / 低延迟 / 高性价比',
+      '采用多站 BGP 中转结合专线架构，国内访问速度快，适合游戏、视频与日常办公；第三方榜单标注综合评分 9.6、平均延迟 42ms、150+ 节点、99.8% 可用率。',
+    brand_positioning: '高端专线 · 稳定优先 / 低延迟 / 高性价比',
     brand_features: [
       '多站 BGP 中转架构，150+ 节点',
       '支持 V2Ray / Trojan / Shadowsocks，覆盖 Win / Mac / iOS / Android',
@@ -83,7 +83,6 @@ export const BRANDS: BrandRecord[] = [
     promotion_disclosure: '已配置商业推广链接（nofollow sponsored）；2026-12-05 核验。',
     editorial_tier: 'flagship',
     verification_state: 'verified',
-    featured_badge: '全站主推',
   },
   {
     brand_id: 'gntvip',
@@ -95,8 +94,8 @@ export const BRANDS: BrandRecord[] = [
     brand_website: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     brand_type: '极客协议 / IPLC-IEPL 专线机场',
     brand_description:
-      '本站主推 #3。注重隐私保护与无日志政策（AES-256 加密），支持 VLESS、Trojan 与 Hysteria 2 最新协议；第三方榜单标注综合评分 9.5、平均延迟 45ms、120+ 节点、99.6% 可用率。',
-    brand_positioning: '本站主推 #3 · 隐私安全 / Hysteria 2 + VLESS 极客协议',
+      '注重隐私保护与无日志政策（AES-256 加密），支持 VLESS、Trojan 与 Hysteria 2 最新协议；第三方榜单标注综合评分 9.5、平均延迟 45ms、120+ 节点、99.6% 可用率。',
+    brand_positioning: '极客协议 · 隐私安全 / Hysteria 2 + VLESS',
     brand_features: [
       '支持 VLESS / Trojan / Hysteria 2 前沿协议，120+ 节点',
       '强调无日志隐私政策与 AES-256 加密传输',
@@ -125,7 +124,6 @@ export const BRANDS: BrandRecord[] = [
     promotion_disclosure: '已配置商业推广链接（nofollow sponsored）；2026-12-05 核验。',
     editorial_tier: 'flagship',
     verification_state: 'verified',
-    featured_badge: '全站主推',
   },
   {
     brand_id: 'speedworld',
@@ -167,7 +165,6 @@ export const BRANDS: BrandRecord[] = [
     promotion_disclosure: '已配置商业推广链接（nofollow sponsored）；2026-12-05 核验。',
     editorial_tier: 'flagship',
     verification_state: 'verified',
-    featured_badge: '全站主推',
   },
   {
     brand_id: 'kuaili',

@@ -130,7 +130,7 @@ faqs:
 ## 三、按预算与真实场景的选型路线图
 
 ### 场景 A：主力办公、跨境研发与高频 AI 工具（ChatGPT / Claude / Codex）
-此类场景最怕晚高峰突然断流或触发 Cloudflare Error 1020 风控。建议优先考察具备 **IPLC/IEPL 专线** 且提供美/日/新多地区节点的品牌（如本站主推的 [边缘节点 EdgeNova](/brands/edgenova/)、[极连云](/brands/jlyvip/)、[光年梯](/brands/gntvip/)），并在客户端中将 AI 规则组锁定至非香港地区。
+此类场景最怕晚高峰突然断流或触发 Cloudflare Error 1020 风控。建议优先考察具备 **IPLC/IEPL 专线** 且提供美/日/新多地区节点的品牌（如本站主推的 [边缘节点 EdgeNova](/brands/edgenova/)，以及 [极连云](/brands/jlyvip/)、[光年梯](/brands/gntvip/) 等专线品牌），并在客户端中将 AI 规则组锁定至非香港地区。
 
 ### 场景 B：跨服游戏低延迟与家庭多设备并发
 如果家里有电脑、手机、平板甚至游戏主机（PS/Xbox）同时在线，需重点关注“同时在线设备数限制”与平均延迟。部分服务如 [速界 SpeedWorld](/brands/speedworld/) 与 [快狸 KuaiLi](/brands/kuaili/) 明确支持不限同时在线设备数，或可配合软路由统一分流。

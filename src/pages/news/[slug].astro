@@ -1,0 +1,15 @@
+---
+import TopicSectionPage from '../../components/articles/TopicSectionPage.astro';
+import { NEWS_ARTICLES } from '../../data/news';
+
+export function getStaticPaths() {
+  return NEWS_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<TopicSectionPage topic={article} sectionLabel="行业资讯" sectionHref="/news/" />

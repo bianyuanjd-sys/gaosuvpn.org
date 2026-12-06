@@ -30,7 +30,7 @@ const relatedArticles = allArticles
   .filter((a) => a.slug !== currentSlug && (a.data.section === currentSection || a.data.featured))
   .slice(0, 4);
 
-const topBrands = BRANDS.slice(0, 3);
+const featuredBrands = BRANDS.filter((b) => Boolean(b.featured_badge));
 ---
 
 <aside class="article-sidebar" aria-label="文章目录与相关推荐">
@@ -66,15 +66,15 @@ const topBrands = BRANDS.slice(0, 3);
       </div>
     )}
 
-    {showBrandPortal && (
+    {showBrandPortal && featuredBrands.length > 0 && (
       <div class="card sidebar-card">
-        <div class="sidebar-card-title">主推品牌与排行入口</div>
+        <div class="sidebar-card-title">全站主推与排行入口</div>
         <ul class="sidebar-brand-list">
-          {topBrands.map((b, idx) => (
+          {featuredBrands.map((b) => (
             <li>
               <a href={`/brands/${b.brand_slug}/`} class="sb-brand-row">
                 <img src={b.brand_logo} alt={b.brand_name} width="24" height="24" style="width:24px;height:24px;border-radius:5px;object-fit:cover;flex-shrink:0;" />
-                <span><strong>#{idx + 1}</strong> {b.brand_name}</span>
+                <span><strong>#1</strong> {b.brand_name}</span>
                 {b.featured_badge && <span class="badge badge-featured" style="margin-left:auto;font-size:0.68rem;">{b.featured_badge}</span>}
               </a>
             </li>
