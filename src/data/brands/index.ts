@@ -92,7 +92,7 @@ export const BRANDS: BrandRecord[] = [
     coupon_code: 'GNT80',
     coupon_discount: '8 折优惠',
     brand_logo: '/images/brands/gntvip.jpg',
-    brand_website: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    brand_website: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     brand_type: '极客协议 / IPLC-IEPL 专线机场',
     brand_description:
       '本站主推 #3。注重隐私保护与无日志政策（AES-256 加密），支持 VLESS、Trojan 与 Hysteria 2 最新协议；第三方榜单标注综合评分 9.5、平均延迟 45ms、120+ 节点、99.6% 可用率。',
@@ -115,12 +115,12 @@ export const BRANDS: BrandRecord[] = [
     limitations: ['不提供退款服务；大额年付前建议先以 ¥18/月入门版实测本地晚高峰表现'],
     risk_notes: ['建议使用支持 Mihomo / sing-box 内核的最新客户端以完整兼容 Hysteria 2'],
     references: [
-      { label: '光年梯官方推广注册入口', url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5', evidence_tier: 'A-官方公开资料', verified_at: '2026-12-05' },
+      { label: '光年梯官方推广注册入口', url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY', evidence_tier: 'A-官方公开资料', verified_at: '2026-12-05' },
       { label: 'GaoSuVPN 品牌核验档案', url: 'https://gaosuvpn.org/ranking/', evidence_tier: 'C-第三方公开资料', verified_at: '2026-12-05' },
     ],
     last_verified: '2026-12-05',
     promotion_status: 'active',
-    promotion_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    promotion_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     promotion_type: 'affiliate',
     promotion_disclosure: '已配置商业推广链接（nofollow sponsored）；2026-12-05 核验。',
     editorial_tier: 'flagship',

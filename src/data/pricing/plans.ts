@@ -93,7 +93,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 18, quarterly_price: null, semiannual_price: null, annual_price: 172.8, onetime_price: null,
     currency: 'CNY', monthly_traffic: '110GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
     route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['隐私安全', 'VLESS/Hysteria2', 'AI 访问'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     price_note: '1 年付 8 折（¥172.8）、2 年付 7 折、3 年付 6 折（可叠加优惠码享折上折）。',
   },
   {
@@ -102,7 +102,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 34, quarterly_price: null, semiannual_price: null, annual_price: 326.4, onetime_price: null,
     currency: 'CNY', monthly_traffic: '220GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
     route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['日常办公', '4K 流媒体', 'ChatGPT/TikTok'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     price_note: '1 年付 8 折（¥326.4）、2 年付 7 折、3 年付 6 折；原生 IP 解锁主流媒体。',
   },
   {
@@ -111,7 +111,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 68, quarterly_price: null, semiannual_price: null, annual_price: 652.8, onetime_price: null,
     currency: 'CNY', monthly_traffic: '450GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
     route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['重度开发', '多终端并发'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
   },
   {
     plan_id: 'gntvip-t4', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
@@ -119,7 +119,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 130, quarterly_price: null, semiannual_price: null, annual_price: 1248, onetime_price: null,
     currency: 'CNY', monthly_traffic: '900GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
     route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['大流量下载', '团队工作室'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
   },
   {
     plan_id: 'gntvip-t5', brand_id: 'gntvip', brand_name: '光年梯 (Lightyear)', brand_slug: 'gntvip',
@@ -127,7 +127,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: null, quarterly_price: null, semiannual_price: null, annual_price: 89, onetime_price: null,
     currency: 'CNY', monthly_traffic: '50GB / 月', traffic_multiplier: '1x（晚高峰不限速）',
     route_type: '全程 IPLC 专线（最高 2.5Gbps）', device_limit: '不限设备数', use_cases: ['轻度查询', '低成本年付备用'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
     price_note: '按购买日起算每 30 天自动重置/更新流量。',
   },
   {
@@ -136,7 +136,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 680, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
     currency: 'CNY', monthly_traffic: '500GB / 月', traffic_multiplier: '1x（私人专线独享）',
     route_type: '私人专线独享节点', device_limit: '不限设备数', use_cases: ['企业外贸独享 IP', '高保密专线'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://Rumors.gntaff.com/#/?code=Mclks3w5',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 核验库', source_url: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
   },
   // #4 速界 SpeedWorld (4 档)
   {
