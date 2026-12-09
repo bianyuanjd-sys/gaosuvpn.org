@@ -214,7 +214,7 @@ export const BRANDS: BrandRecord[] = [
     coupon_code: 'kxy80',
     coupon_discount: '8 折优惠',
     brand_logo: '/images/brands/kosing.png',
-    brand_website: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    brand_website: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
     brand_type: '隐私加密 / IEPL 专线机场',
     brand_description:
       '强调高强度数据加密、无日志记录与支持匿名支付；第三方榜单标注综合评分 9.2、平均延迟 43ms、110+ 节点、99.5% 可用率。',
@@ -237,12 +237,12 @@ export const BRANDS: BrandRecord[] = [
     limitations: ['高阶大流量档位建议先用低档月付实测后再升级'],
     risk_notes: ['注意核对优惠码适用条件与官网实时流量倍率'],
     references: [
-      { label: '可信云官方推广注册入口', url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK', evidence_tier: 'A-官方公开资料', verified_at: '2026-12-05' },
+      { label: '可信云官方推广注册入口', url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx', evidence_tier: 'A-官方公开资料', verified_at: '2026-12-05' },
       { label: 'GaoSuVPN 品牌核验档案', url: 'https://gaosuvpn.org/ranking/', evidence_tier: 'C-第三方公开资料', verified_at: '2026-12-05' },
     ],
     last_verified: '2026-12-05',
     promotion_status: 'active',
-    promotion_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    promotion_url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
     promotion_type: 'affiliate',
     promotion_disclosure: '已配置商业推广链接（nofollow sponsored）；2026-12-05 核验。',
     editorial_tier: 'balanced',

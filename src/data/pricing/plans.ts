@@ -212,7 +212,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 15, quarterly_price: null, semiannual_price: null, annual_price: 96, onetime_price: null,
     currency: 'CNY', monthly_traffic: '60GB / 月', traffic_multiplier: '以官网为准',
     route_type: 'IEPL 专线（110+ 节点）', device_limit: 'Win/Mac/iOS/Android', use_cases: ['隐私加密', '轻度日常'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
   },
   {
     plan_id: 'kosing-t2', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
@@ -220,7 +220,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 25, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
     currency: 'CNY', monthly_traffic: '150GB / 月', traffic_multiplier: '以官网为准',
     route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['日常追剧与办公'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
   },
   {
     plan_id: 'kosing-t3', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
@@ -228,7 +228,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 50, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
     currency: 'CNY', monthly_traffic: '300GB / 月', traffic_multiplier: '以官网为准',
     route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['高频 AI 与 4K 流媒体'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
   },
   {
     plan_id: 'kosing-t4', brand_id: 'kosing', brand_name: '可信云 (Kosing)', brand_slug: 'kosing',
@@ -236,7 +236,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     monthly_price: 100, quarterly_price: null, semiannual_price: null, annual_price: null, onetime_price: null,
     currency: 'CNY', monthly_traffic: '600GB / 月', traffic_multiplier: '以官网为准',
     route_type: 'IEPL 专线', device_limit: 'Win/Mac/iOS/Android', use_cases: ['大流量需求'],
-    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    updated_at: '2026-12-05', source_name: 'GaoSuVPN 套餐库', source_url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
   },
   // #7 大佬云
   {
